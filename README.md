@@ -221,7 +221,8 @@ trusted network.
   keys as `ml.json`, recognition uses `hi-IN`, the IVR speaks Hindi, and `/admin` shows
   "Uttar Pradesh · हिन्दी".
 - **Public-demo readiness** (`DEMO_PUBLIC=1`, `scripts/start-all.js`, `Dockerfile.cloud`,
-  [docs/DEPLOY.md](docs/DEPLOY.md)). Not deployed.
+  [docs/DEPLOY.md](docs/DEPLOY.md)). The live site, https://sahakari.toonkettle.tech, runs on a VPS with
+  Coolify ([deploy/coolify/RUNBOOK.md](deploy/coolify/RUNBOOK.md)).
 - **Sarvam speech in + out (optional, key-gated).** `STT_PROVIDER=sarvam` + `STT_API_KEY`: after
   login the app records a short clip (≤ 15 s, stops on 1.5 s of silence) and `POST /api/stt` sends it
   to Sarvam Saaras (8 s timeout, 1 MB cap, member session required). `TTS_PROVIDER=sarvam` (+
@@ -371,7 +372,7 @@ the VPS; A and C are simulated.
    its age; an out-of-scope question ("withdraw 2000") → "I can only read your society's records".
 7. **Laptop `/admin`:** queries by source and channel, audit rows with no balances.
 
-### Public demo script (Railway or `npm run demo:local`, ≤ 3 min)
+### Public demo script (`npm run demo:local`, ≤ 3 min)
 
 1. **Society A**, Lakshmi (phone 9847012041 → *ലക്ഷ്മി ••1001* → PIN 4826). She says *"ലോണിൽ ഇനി
    എത്ര അടക്കണം?"* → Live answer, spoken. Without a tap it asks *"വേറെ എന്തെങ്കിലും അറിയണോ?"*; she
@@ -447,12 +448,15 @@ nothing.
 | Third party | Receives | Never receives |
 |---|---|---|
 | The browser's speech service (e.g. Google, for Chrome's Web Speech API) | Her **voice** while the mic is on, and returns the text; the browser's own voice reads the answer aloud on the device | Account details, PINs, balances (the answer is computed and spoken without it) |
-| **Wispr Flow** (society staff only, on their own computer) | What the Secretary dictates into the notice box | Member data: members never use it; the app has no Wispr integration and calls no Wispr API |
+| **Wispr Flow** (society staff only, the desktop app on their own computer) | What staff dictate into the `/admin` notice box or the Office desk voice bar; Flow transcribes it in Wispr's own cloud and types the text into the field | Member data: members never use it; the app has no Wispr integration and calls no Wispr API |
 | **WhatsApp / Meta** (later, not built) | Would receive the messages sent on that channel | — not used today |
 | **Sarvam AI** (only with a Sarvam key) | Her voice clip + a language code (speech-to-text); de-identified answer text (speech); her question with names, phone numbers and other private values masked (intent fallback) | Records, balances from the books, member number, phone, session, her name; any PIN or card number (blocked) |
 | **SubQ** (only with `SUBQ_API_KEY`, backup for the intent fallback) | The same masked question, when Sarvam fails or is slow | Same as Sarvam |
 
 ## Risks and how we handle them
+
+Open technical issues from the 13 Dec code check are tracked in
+[docs/KNOWN-ISSUES.md](docs/KNOWN-ISSUES.md), to be fixed before a pilot.
 
 | Risk | How we handle it |
 |---|---|
@@ -461,11 +465,12 @@ nothing.
 | Telecom cost of the IVR | The member only gives a missed call (free to her); the society pays for one short callback with one answer; the IVR is a simulator today and the per-call cost is to be measured with a provider before a pilot. |
 | Consent and DPDP | Enrollment and PIN at the office with the member present; the cloud keeps at most 3 fields per member, encrypted, 24 h, RESILIENT only; audit rows without balances, 90-day retention; Shadow Guard on every AI call. A DPDP review is due before real member data is used. |
 | Society adoption speed | LITE needs no new hardware (a service on the existing office PC); the Office desk helps the clerk from day one; start with one society, STRICT mode if the board wants nothing in the cloud. |
-| Single-developer risk | Design pack with ADRs, runbooks, 518 automated tests, `docker compose up` with no keys; a second maintainer is the first hire. |
+| Single-developer risk | Design pack with ADRs, runbooks, 584 automated tests, `docker compose up` with no keys; a second maintainer is the first hire. |
 
 ## Known limitations
 
-This is a prototype of one core flow, not a product.
+This is a prototype of one core flow, not a product. Code-check findings still open, and the fixes
+already made, are listed in [docs/KNOWN-ISSUES.md](docs/KNOWN-ISSUES.md).
 
 - **`/admin` has no login unless `ADMIN_PASSWORD` is set** (HTTP basic auth). Without it, port 8080 is published on `127.0.0.1` only
   and the cloud logs a warning. No user accounts or roles.
@@ -639,13 +644,13 @@ unknown `societyId` gets `404` before anything is routed.
 ## Built with Wispr Flow
 
 We built Sahakari hands-free with [Wispr Flow](https://wisprflow.ai), as the hackathon asks.
-<!-- TEAM: confirm or edit these lines so they describe exactly how you used Flow. -->
 - Build prompts for the coding agent were dictated with Flow, often in Manglish, straight into the
   editor and terminal.
 - The Malayalam and Hindi answer templates in `/lang` were drafted by voice and then checked.
 - In the product, the Secretary's **Notice to all members** box on `/admin` is designed for Flow
-  dictation ("Dictate with Wispr Flow, or type"). Flow types into any text field, so there is no
-  integration code and no Wispr API call.
+  dictation ("Dictate with Wispr Flow, or type"), and so is the voice bar of the Office desk on the
+  society's PC. Flow types into any text field, so there is no integration code and no Wispr API
+  call; the dictated text is transcribed in Wispr's cloud, and member data never goes to Wispr.
 
 ## Next
 
