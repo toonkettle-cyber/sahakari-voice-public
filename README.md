@@ -508,7 +508,7 @@ npm install
 npm run test:all               # builds web/, then Node's built-in test runner (no GUI/browser)
 ```
 
-Current count: **518 tests, all green** (`npm run test:all`, about 1 minute on a laptop). The off-script
+Current count: **584 tests, all green** (`npm run test:all`, about 1 minute on a laptop). The off-script
 sweep prints its score in the run: `[offscript] 200/200 = 100.0%` (target ≥ 95%). No test calls a real
 network service: Sarvam, SubQ and the IVR provider are mocked.
 
