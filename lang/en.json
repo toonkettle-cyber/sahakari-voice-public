@@ -1,0 +1,501 @@
+{
+  "months": [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+  ],
+  "answers": {
+    "GET_LOAN": "{name}, you still have ₹{loanOutstanding} to pay on your loan. Monthly instalment ₹{emi}.",
+    "GET_SAVINGS": "{name}, your savings balance is ₹{savings}.",
+    "GET_NEXT_DUE": "{name}, your next instalment is due on {nextDue}. Amount ₹{emi}.",
+    "GET_INTEREST": "{name}, your loan interest rate is {rate}%.",
+    "GET_RECENT_TXNS": "{name}, your last transactions: {txns}.",
+    "GET_RECENT_TXNS_NONE": "{name}, there are no transactions."
+  },
+  "txn": {
+    "CR": "{date} paid ₹{amount}",
+    "DR": "{date} loan of ₹{amount} taken"
+  },
+  "errors": {
+    "OFFLINE": "The society system is offline right now. Office hours are 10am to 5pm.",
+    "MEMBER_NOT_FOUND": "We could not find this member. Please contact the office.",
+    "UNKNOWN_SOCIETY": "This society is not registered.",
+    "ERROR": "Sorry, we cannot answer right now. Please try again in a little while.",
+    "NOT_IN_CACHE": "The society system is offline right now. This will be available when it is back online. You can still ask about your loan balance, savings or next due date.",
+    "RATE_LIMITED": "You've reached this hour's limit of questions. Please ask again a little later."
+  },
+  "retry": "Could you say that again?",
+  "examples": [
+    "How much is left on my loan?",
+    "What are my savings?",
+    "When is my next instalment?"
+  ],
+  "deposit_soon": "Paying ₹{amount} from the app is coming soon (demo). No money has moved.",
+  "ui": {
+    "appName": "Sahakari",
+    "tagline": "Ask your society",
+    "chooseSociety": "Choose your society",
+    "changeSociety": "Change society",
+    "online": "Online",
+    "offline": "Offline",
+    "ok": "OK",
+    "logout": "Log out",
+    "speak": "Speak",
+    "listening": "Listening…",
+    "thinking": "Checking…",
+    "phoneVoice": "Using the phone's voice recognition",
+    "typeInstead": "Type instead",
+    "send": "Ask",
+    "hearAgain": "Hear again",
+    "tryThese": "Try asking",
+    "noMic": "No microphone in this browser. Please type.",
+    "micError": "Could not hear you. Try again.",
+    "noMlVoice": "No Malayalam voice on this phone",
+    "netError": "Network problem. Try again.",
+    "badgeLive": "Live",
+    "badgeSnapshot": "Today's close {time}",
+    "badgeCache": "Cached · {age} old",
+    "badgeOffline": "Offline",
+    "installTitle": "Add to home screen",
+    "installBody": "Open it with one tap next time.",
+    "install": "Add",
+    "installIos": "Tap Share ⎋ → 'Add to Home Screen'",
+    "dismiss": "Not now",
+    "micErrors": {
+      "not-allowed": "Microphone is blocked. Allow the mic for this site (lock icon in the address bar), or type instead.",
+      "service-not-allowed": "Speech recognition is blocked in this browser.",
+      "network": "Voice needs internet right now. Please type your question instead.",
+      "audio-capture": "No microphone found. Check the input device in your system settings.",
+      "no-speech": "I didn't hear anything. Tap the mic and speak, or type instead.",
+      "language-not-supported": "This browser can't recognise Malayalam or Indian English speech.",
+      "insecure": "The mic needs a secure address: open http://localhost:8080 (SSH tunnel) or https, not the server's IP.",
+      "other": "Could not use the microphone. Try again."
+    },
+    "micStages": {
+      "starting": "Opening mic…",
+      "audio": "Mic on — speak now",
+      "speech": "Hearing you…"
+    },
+    "pinPrompt": "{name}, enter your PIN",
+    "pinWrong": "Wrong PIN. {left} tries left.",
+    "locked": "PIN wrong 3 times. This membership is locked for 15 minutes.",
+    "phonePrompt": "Enter your phone number",
+    "whoAreYou": "Who is asking?",
+    "notRegistered": "This number is not registered. Please add it at the society office.",
+    "changePhone": "Change number",
+    "badPhone": "Enter a 10-digit mobile number.",
+    "sessionEnded": "Session ended. Please enter your PIN again.",
+    "tooManyTries": "Too many tries. Please wait a little.",
+    "talkContinuously": "Talk continuously",
+    "you": "You",
+    "stoppedListening": "Stopped listening. Tap the mic to ask again.",
+    "principle": "AI understands the question. Numbers come only from the society's records.",
+    "quietMode": "Quiet",
+    "quietTip": "In a crowd? Turn on Quiet mode.",
+    "speechNotice": "Your question is turned into text by your browser's speech service. Your account details are never sent to it.",
+    "speechNoticeSarvam": "After you log in, your question is turned into text by Sarvam AI (an Indian speech service). Sahakari does not keep the recording, and your account details are never sent to it.",
+    "safeLogout": "For your safety, logged out. Please enter your PIN again.",
+    "callOffice": "Call the office",
+    "officePhone": "Office: {phone}",
+    "slowRetry": "The society system is slow. Trying again…",
+    "slowFail": "The society system is not answering right now. Please try again in a minute, or call the office.",
+    "offlineBanner": "No internet connection. Your question will work again when the phone is back online.",
+    "noVoice": "Voice not available on this phone. The answer is shown here."
+  },
+  "cacheAnswers": {
+    "GET_LOAN": "You still have ₹{loanOutstanding} to pay on your loan.",
+    "GET_SAVINGS": "Your savings balance is ₹{savings}.",
+    "GET_NEXT_DUE": "Your next instalment is due on {nextDue}."
+  },
+  "freshness": {
+    "snapshotToday": "Figures as of today's close at {time}.",
+    "snapshotDate": "Figures as of the close on {date} at {time}.",
+    "cache": "Figures from {age} ago."
+  },
+  "age": {
+    "justNow": "moments",
+    "min": "{n} min",
+    "hour": "{n} h"
+  },
+  "ivr": {
+    "missedCall": "Missed call sent… call cut. You paid nothing.",
+    "ringing": "Incoming call: {society}",
+    "answerHint": "Press green to answer",
+    "welcome": "Welcome to {society} Sahakari.",
+    "unregistered": "This number is not registered. Please contact the society office.",
+    "pickOne": "If you are {name}, press {n}",
+    "pin": "{name}, enter your 4-digit PIN on the keypad.",
+    "pinWrong": "Wrong PIN. {left} more tries. Enter your PIN again.",
+    "locked": "PIN wrong 3 times in a row, so this membership is locked for 15 minutes. Please call later.",
+    "menu": "Loan balance 1. Savings 2. Next due 3. Interest 4. Last transactions 5.",
+    "footer": "To hear again 9. Menu 0.",
+    "lookup": "Looking up…",
+    "invalidKey": "No such option.",
+    "goodbye": "Thank you. Goodbye.",
+    "noAnswer": "Call not answered.",
+    "ended": "Call ended",
+    "inbox": "You have {n} message(s) from your society. Press 1 to hear it. Menu 0."
+  },
+  "convo": {
+    "followUp": "Anything else?",
+    "closing": "Okay. Thank you for calling Sahakari. Goodbye."
+  },
+  "derived": {
+    "EXPLAIN_CR": "{name}, on {date} you paid ₹{amount}, so your loan went from ₹{before} to ₹{after}.",
+    "EXPLAIN_DR": "{name}, on {date} a loan of ₹{amount} was given to you. Your loan balance is now ₹{after}.",
+    "EXPLAIN_NONE": "{name}, there are no transactions on your loan.",
+    "WHATIF_ONCE": "if you pay ₹{extra} extra now,",
+    "WHATIF_MONTHLY": "if you pay ₹{extra} extra every month,",
+    "WHATIF_RESULT": "{name}, at your current instalment the loan finishes in {baseEnd}. {how} it finishes in {newEnd}. That is {monthsSaved} months earlier, saving about ₹{interestSaved} in interest.",
+    "WHATIF_RESULT_NOBASE": "{name}, {how} your loan finishes in {newEnd}.",
+    "WHATIF_CLOSES_NOW": "{name}, {how} your whole loan would be closed now.",
+    "WHATIF_NEVER": "{name}, sorry, with that payment the loan would never finish, because the monthly interest is more than the payment. Please talk to the office.",
+    "WHATIF_TOO_BIG": "₹{extra} is a very large amount. Please check the amount.",
+    "WHATIF_NO_LOAN": "{name}, you have no loan right now.",
+    "WHATIF_NO_AMOUNT": "How much extra are you thinking of paying? For example: if I pay 1,000 rupees extra, when will my loan finish?",
+    "estimate": "This is an estimate. Nothing has been changed and no money has moved."
+  },
+  "notice": {
+    "reminder": "{firstName}, your next instalment is due on {date}.",
+    "receiptReady": "{firstName}, your ₹{amount} payment is in the society's books. Receipt {receiptNo} is ready at the office.",
+    "receiptReadyNoNumber": "{firstName}, your ₹{amount} payment is in the society's books. Your receipt is ready at the office.",
+    "cardTitle": "Message from your society",
+    "tapToHear": "Tap to hear",
+    "dictate": "Dictate with Wispr Flow, or type"
+  },
+  "trace": {
+    "title": "How Sahakari answered",
+    "show": "Show how it works",
+    "stages": {
+      "heard": "Heard",
+      "understood": "Understood",
+      "checked": "Checked",
+      "asked": "Asked the society",
+      "source": "Where the figures came from",
+      "composed": "Answer written",
+      "total": "Total time"
+    },
+    "detail": {
+      "heard": "“{text}” ({recLang})",
+      "heardKey": "Key {digit} pressed on the phone",
+      "understood": "{intents} · confidence {confidence} · {method}",
+      "compound": "two questions in one: {intents} · {method}",
+      "notUnderstood": "Not sure what was asked · {method}",
+      "checked": "Signed in with PIN · {member} questions left this hour, {phone} for this phone",
+      "checkedNoLimit": "Signed in with PIN",
+      "checkedLimited": "Signed in with PIN · hourly question limit reached",
+      "asked": "{query} → {sourceName} · bridge {bridge} · internet {internet}",
+      "askedNone": "Nothing asked from the society's records",
+      "composed": "From the {lang} template “{key}”",
+      "total": "{ms} ms from question to answer",
+      "model": "{provider} · {ms} ms · Shadow Guard hid {redacted}",
+      "fellBack": "fell back to: {to}",
+      "fellBackKeywords": "keyword match",
+      "guardBlocked": "Shadow Guard stopped it ({rule}); nothing was sent"
+    },
+    "source": {
+      "live": "Read just now from the society's records",
+      "snapshot": "Bridge Box on its own UPS: today's closing figures ({time})",
+      "cache": "Saved copy in Sahakari Cloud (encrypted), {age} old",
+      "offline": "Society system offline, no saved copy used",
+      "none": "Not answered from the records"
+    },
+    "method": {
+      "keyword": "keyword match, no AI",
+      "llm": "AI model (text only)",
+      "context": "from the previous question",
+      "keypad": "keypad menu"
+    },
+    "bridge": {
+      "online": "online",
+      "offline": "offline"
+    },
+    "internet": {
+      "broadband": "broadband",
+      "4g": "4G",
+      "offline": "none"
+    },
+    "sourceName": {
+      "ledger": "SocietyLedger",
+      "sqlview": "the accounts database (read-only view)",
+      "csv": "the nightly export of the accounts software"
+    },
+    "place": {
+      "LITE": "on the office PC, via Bridge (LITE)",
+      "STANDARD": "via Bridge Box (STANDARD)"
+    },
+    "langName": {
+      "ml": "Malayalam",
+      "hi": "Hindi",
+      "en": "English"
+    },
+    "recLang": {
+      "ml-IN": "Malayalam",
+      "hi-IN": "Hindi",
+      "en-IN": "English",
+      "typed": "typed"
+    },
+    "intentName": {
+      "GET_LOAN": "loan balance",
+      "GET_SAVINGS": "savings",
+      "GET_NEXT_DUE": "next instalment",
+      "GET_INTEREST": "interest rate",
+      "GET_RECENT_TXNS": "last transactions",
+      "DEPOSIT": "payment (demo)",
+      "END": "end of the conversation",
+      "CAPABILITIES": "what you can ask",
+      "OUT_OF_SCOPE": "outside what Sahakari does",
+      "EXPLAIN_CHANGE": "why the loan changed",
+      "WHAT_IF_EXTRA": "paying extra",
+      "UNKNOWN": "not understood"
+    }
+  },
+  "capabilities": {
+    "intro": "You can ask me six things:",
+    "items": [
+      "How much is left on my loan",
+      "My savings",
+      "When my next instalment is due",
+      "My interest rate",
+      "My last transactions",
+      "If I pay extra, when my loan finishes"
+    ],
+    "outro": "Just ask in your own words."
+  },
+  "boundary": "I can only read your society's records. For that, please visit or call the office.",
+  "boundaryPhone": "Office phone: {phone}.",
+  "retry2": "I'm having trouble understanding — maybe it's noisy? Here is what you can ask.",
+  "retry3": "I'll stop listening for now. Tap a question, type it, or call the office.",
+  "v5": {
+    "brand": "Sahakari Voice",
+    "accountOf": "{name} — account",
+    "back": "Back",
+    "dock": {
+      "type": "Type",
+      "speak": "Speak",
+      "listening": "Listening",
+      "thinking": "Checking…",
+      "speaking": "Speaking · tap to stop",
+      "stop": "Stop",
+      "paused": "Mic paused · tap to listen again"
+    },
+    "sheet": {
+      "listenTitle": "“Go ahead, I’m listening”",
+      "cancel": "Cancel",
+      "done": "Done",
+      "stopListening": "Listening — tap to stop",
+      "close": "Close"
+    },
+    "type": {
+      "placeholder": "Type your question here",
+      "send": "Ask",
+      "label": "Type a question"
+    },
+    "home": {
+      "hello": "Hello, {name}",
+      "what": "What would you like to know?",
+      "askLike": "You can ask like this",
+      "rowTxns": "Last transactions",
+      "inbox": "A message from the office · tap to hear"
+    },
+    "society": {
+      "title": "Which is your society?",
+      "hint": "Say its name, or tap it below.",
+      "heard": "Heard: “{text}”",
+      "confirm": "{name} — is that right?",
+      "no": "No",
+      "orList": "Or from the list",
+      "search": "Search societies",
+      "noMatch": "No society by that name. Tap it in the list.",
+      "officeOff": "Office system is off"
+    },
+    "phone": {
+      "title": "Your phone number",
+      "hint": "Say the digits one by one, or type them.",
+      "field": "Mobile number",
+      "heard": "I heard",
+      "readBack": "{digits}. Is that right?",
+      "fix": "Fix",
+      "next": "Continue",
+      "shared": "One phone can be shared in a family. Each person has their own PIN.",
+      "notDigits": "I didn’t catch the number. Say it again, or type it.",
+      "digits": [
+        "zero",
+        "one",
+        "two",
+        "three",
+        "four",
+        "five",
+        "six",
+        "seven",
+        "eight",
+        "nine"
+      ]
+    },
+    "picker": {
+      "title": "Who is speaking?",
+      "count": "{n} people use this phone"
+    },
+    "pin": {
+      "title": "Enter your PIN",
+      "notMe": "This isn’t me",
+      "dots": "{n} of 4 digits",
+      "never": "Never say your PIN aloud — someone may be listening",
+      "forgot": "Forgot?",
+      "forgotHelp": "To change your PIN, visit the society office. You can set a new one there.",
+      "erase": "Delete"
+    },
+    "locked": {
+      "title": "This membership is locked for now",
+      "body": "The PIN was wrong three times. For safety, please wait a little.",
+      "retryIn": "Try again in",
+      "tryAgain": "Try again",
+      "other": "Someone else on this phone",
+      "onlyThis": "Only this member is locked. Others on this phone can still use it."
+    },
+    "answer": {
+      "speaking": "Reading aloud",
+      "hearAgain": "Hear again",
+      "how": "How was this found?",
+      "from": "From the society’s records · {time}",
+      "show": "Show at the office",
+      "loan": "Loan left",
+      "savings": "Savings",
+      "nextDue": "Next instalment",
+      "emi": "Instalment",
+      "rate": "Interest rate",
+      "txns": "Last transactions",
+      "txnCR": "Loan repayment",
+      "txnDR": "Loan paid out",
+      "noTxns": "No transactions",
+      "chipLive": "Live figures",
+      "chipSnapshot": "Close at {time}",
+      "chipSaved": "As of {time}",
+      "chipOffline": "Offline",
+      "savedBanner": "The society’s computer is off right now. These are the figures saved at {time}.",
+      "notIncluded": "Payments after {time} are not included.",
+      "snapshotBanner": "The office has closed. These are today’s closing figures ({time}).",
+      "estimate": "Estimate",
+      "account": "Account"
+    },
+    "unclear": {
+      "orSay": "Or say it once more, slowly.",
+      "tapOne": "Tap one — I’ll answer it",
+      "switchTo": {
+        "ml": "Speak in Malayalam",
+        "hi": "Speak in Hindi",
+        "en": "Speak in English?"
+      },
+      "switched": "All right, I’ll listen in English now. Tap the mic and speak.",
+      "switchedBack": "All right, I’ll listen in your language now."
+    },
+    "boundary": {
+      "cardTitle": "For money matters, contact the office",
+      "hours": "10 am to 5 pm",
+      "canAsk": "You can ask these"
+    },
+    "menu": {
+      "replayGuide": "Replay the voice guide",
+      "speed": "Speaking speed",
+      "slow": "Slow",
+      "normal": "Normal",
+      "language": "Language",
+      "quiet": "Quiet (screen only)",
+      "talk": "Keep talking",
+      "showHow": "Show how each answer was found",
+      "on": "On",
+      "off": "Off",
+      "switchMember": "Sign in as someone else",
+      "callOffice": "Call the office",
+      "signOut": "Sign out",
+      "langNames": {
+        "ml": "Malayalam",
+        "hi": "Hindi",
+        "en": "English"
+      }
+    },
+    "trace": {
+      "title": "How it was found",
+      "total": "{s} seconds in all",
+      "sec": "{s} s",
+      "principle": "AI only understands the question. Amounts come only from the society’s records. No amounts are kept in the cloud."
+    },
+    "journey": {
+      "label": "Repayment",
+      "done": "{paid} of {total} instalments paid",
+      "left": "{k} instalments to go",
+      "paid": "Paid",
+      "remain": "Left"
+    },
+    "extra": {
+      "title": "When will the loan end?",
+      "now": "As now",
+      "withExtra": "Paying more",
+      "perMonth": "extra a month",
+      "once": "extra, once",
+      "less": "₹500 less",
+      "more": "₹500 more",
+      "saved": "{m} months sooner, about ₹{i} less interest",
+      "never": "This amount would not clear the loan",
+      "closesNow": "This amount would clear the whole loan",
+      "note": "This is only an estimate. To pay more, tell the office."
+    },
+    "pass": {
+      "member": "Member {acct}",
+      "clock": "Current time",
+      "note": "A running clock — these are today’s figures, not a screenshot.",
+      "loading": "Getting the figures…",
+      "closesIn": "Closes in {s} s"
+    },
+    "guide": {
+      "title": "I will tell you everything",
+      "body": "No need to read. I will say every answer aloud.",
+      "holdA": "Any button:",
+      "holdB": "press and hold it",
+      "holdC": "and I will say what it does.",
+      "replay": "Tap this sign to hear it again.",
+      "start": "OK, let’s start",
+      "once": "This is only the first time. You can replay it later from your account.",
+      "skip": "Skip",
+      "step": "{n} of 3",
+      "step2": "Let’s try it. Press and hold the first question.",
+      "step2tip": "Tap this and I will tell you how much is left on your loan.",
+      "gotIt": "Got it",
+      "step3": "Now try asking. Press the green button below and speak.",
+      "trySay": "Try saying",
+      "or": "or",
+      "micTip": "Press this and speak"
+    },
+    "quiet": {
+      "ok": "OK",
+      "tip": "In a crowd? I can show answers on screen without speaking.",
+      "turnOn": "Turn on Quiet mode",
+      "on": "Quiet: answers on screen only"
+    },
+    "opening": {
+      "tagline": "Your society, in your language",
+      "talkIn": "Talk to me in…",
+      "change": "You can change the language any time from the menu.",
+      "label": "Choose a language"
+    }
+  },
+  "guardWarning": "Please don't say your PIN or card number out loud. I haven't sent it anywhere.",
+  "brief": {
+    "greeting": "Good morning, {first}.",
+    "counter": "About {likely} members are likely at the counter today.",
+    "counterNone": "No dues today, so a quiet counter is likely.",
+    "overdue": "{overdue} members are overdue, ₹{overdueTotal} in all.",
+    "overdueNone": "No one is overdue.",
+    "open": "{open} entries from earlier days are not in the books yet. Please check the day book.",
+    "openNone": "Every earlier entry is in the books."
+  }
+}

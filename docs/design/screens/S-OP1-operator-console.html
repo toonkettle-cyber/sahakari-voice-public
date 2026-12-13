@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Operator console — voice scenes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="min-height:860px;background:#14181A;color:#EEF1EE;font-family:Inter,system-ui,sans-serif">
+  <header style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 24px;border-bottom:1px solid #2A3033">
+    <div style="font-weight:700;font-size:17px">Sahakari · Operator console</div>
+    <div style="display:flex;align-items:center;gap:6px;border:1px solid #3A4245;border-radius:999px;padding:4px 12px;font-size:12px;color:#C9D0CC">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C9D0CC" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Operator only · separate login · never shown to societies
+    </div>
+    <div style="margin-left:auto;font-size:13px;color:#A9B2AD">Demo on sahakari.toonkettle.tech</div>
+  </header>
+
+  <main style="max-width:1280px;margin:0 auto;padding:20px 24px;display:flex;flex-direction:column;gap:16px">
+    <section style="background:#1E2427;border:1px solid #2F373A;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;align-items:center;gap:14px">
+        <button aria-label="Speak a command" style="width:56px;height:56px;flex:none;border-radius:50%;border:0;background:#E8A33D;display:flex;align-items:center;justify-content:center">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1A1F1B" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+        </button>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:12px;color:#A9B2AD">Heard</div>
+          <div style="font-size:22px;font-weight:600">“Use resilient mode for Periyar”</div>
+        </div>
+      </div>
+      <div role="status" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:#163A27;border:1px solid #2E6B4A;border-radius:12px;padding:10px 14px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7FD3A2" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>
+        <div style="flex:1;min-width:0;font-size:15px;line-height:1.45">Done. Periyar now keeps answering from saved figures if its office PC goes off.</div>
+        <button style="min-height:36px;padding:0 14px;border-radius:8px;border:1px solid #7FD3A2;background:transparent;color:#7FD3A2;font-weight:600;font-size:13px">Undo · 8 s</button>
+      </div>
+      <div style="font-size:12px;color:#A9B2AD">Say a scene name, or “status”, or “undo”. One command changes one scene; “next judge” asks you to say yes.</div>
+    </section>
+
+    <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+      <section style="flex:2 1 560px;min-width:0;display:flex;flex-direction:column;gap:10px">
+        <div style="font-weight:700;font-size:15px">Scenes</div>
+        <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:10px">
+          <button style="text-align:left;background:#1E2427;border:1px solid #2F373A;border-radius:14px;padding:12px;color:#EEF1EE;display:flex;flex-direction:column;gap:4px;min-height:104px"><span style="font-weight:700;font-size:15px">Normal day</span><span style="font-size:12px;color:#A9B2AD;line-height:1.45">All societies online, live answers</span><span style="font-size:12px;color:#E8A33D">“normal day”</span></button>
+          <button style="text-align:left;background:#1E2427;border:1px solid #2F373A;border-radius:14px;padding:12px;color:#EEF1EE;display:flex;flex-direction:column;gap:4px;min-height:104px"><span style="font-weight:700;font-size:15px">Office PC off</span><span style="font-size:12px;color:#A9B2AD;line-height:1.45">Power cut at one society; saved copy or office-hours message</span><span style="font-size:12px;color:#E8A33D">“power cut at Periyar”</span></button>
+          <button style="text-align:left;background:#1E2427;border:1px solid #2F373A;border-radius:14px;padding:12px;color:#EEF1EE;display:flex;flex-direction:column;gap:4px;min-height:104px"><span style="font-weight:700;font-size:15px">Slow internet</span><span style="font-size:12px;color:#A9B2AD;line-height:1.45">Society on 4G; answers still live</span><span style="font-size:12px;color:#E8A33D">“Periyar on 4G”</span></button>
+          <button style="text-align:left;background:#163A27;border:1px solid #2E6B4A;border-radius:14px;padding:12px;color:#EEF1EE;display:flex;flex-direction:column;gap:4px;min-height:104px"><span style="font-weight:700;font-size:15px">Resilient mode</span><span style="font-size:12px;color:#C9E6D5;line-height:1.45">Keep answering from saved figures (24 h)</span><span style="font-size:12px;color:#E8A33D">“use resilient mode for Periyar”</span></button>
+          <button style="text-align:left;background:#1E2427;border:1px solid #2F373A;border-radius:14px;padding:12px;color:#EEF1EE;display:flex;flex-direction:column;gap:4px;min-height:104px"><span style="font-weight:700;font-size:15px">Strict privacy</span><span style="font-size:12px;color:#A9B2AD;line-height:1.45">Nothing saved outside the office</span><span style="font-size:12px;color:#E8A33D">“strict mode for Nila”</span></button>
+          <button style="text-align:left;background:#2A2116;border:1px solid #6B4E1F;border-radius:14px;padding:12px;color:#EEF1EE;display:flex;flex-direction:column;gap:4px;min-height:104px"><span style="font-weight:700;font-size:15px">Next judge</span><span style="font-size:12px;color:#D9C7A6;line-height:1.45">Log out all, unlock PINs, reset data and counters, Normal day</span><span style="font-size:12px;color:#E8A33D">“next judge” → “yes”</span></button>
+        </div>
+      </section>
+
+      <aside style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:12px">
+        <section style="background:#1E2427;border:1px solid #2F373A;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px">
+          <div style="font-weight:700;font-size:15px">Live status</div>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span>Nila (A) · Bridge Box</span><span style="color:#7FD3A2">● Live · strict</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span>Periyar (B) · office PC (VM)</span><span style="color:#7FD3A2">● Live · resilient</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span>Gomti (C) · office PC</span><span style="color:#7FD3A2">● Live · resilient</span></div>
+        </section>
+        <section style="background:#1E2427;border:1px solid #2F373A;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px">
+          <div style="font-weight:700;font-size:15px">Command log</div>
+          <div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span>11:44 · “use resilient mode for Periyar”</span><span style="color:#A9B2AD">voice</span></div>
+          <div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span>11:30 · Next judge (confirmed)</span><span style="color:#A9B2AD">voice</span></div>
+          <div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span>11:12 · Normal day</span><span style="color:#A9B2AD">tap</span></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

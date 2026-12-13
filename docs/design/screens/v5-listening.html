@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<title>v5 — listening sheet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+@keyframes blink{50%{opacity:0}}
+@keyframes wv{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion: reduce){.mv{animation:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FFFFFF;color:#18201C;font-family:'Noto Sans Malayalam','Roboto',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;position:relative">
+<header style="height:68px;flex:none;display:flex;align-items:center;gap:12px;padding:0 8px 0 16px">
+  <span aria-hidden="true" style="width:32px;height:32px;border-radius:10px;background:#1F6B4F;display:flex;align-items:center;justify-content:center;gap:3px"><span style="width:3px;height:9px;border-radius:2px;background:#fff"></span><span style="width:3px;height:16px;border-radius:2px;background:#fff"></span><span style="width:3px;height:11px;border-radius:2px;background:#fff"></span></span>
+  <div style="flex:1;display:flex;flex-direction:column;line-height:1.25">
+    <span style="font-family:'Roboto','Noto Sans Malayalam',system-ui,sans-serif;font-size:20px;font-weight:500;color:#18201C">Sahakari Voice</span>
+    <span style="font-family:'Noto Sans Malayalam','Roboto',system-ui,sans-serif;font-size:15px;color:#4A5550">നിള വനിത സഹകരണ സംഘം</span>
+  </div>
+  <button aria-label="ലക്ഷ്മി — അക്കൗണ്ട്" style="width:48px;height:48px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center"><span aria-hidden="true" style="width:40px;height:40px;border-radius:50%;background:#CFE9DB;color:#0B3A28;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans Malayalam','Roboto',system-ui,sans-serif;font-weight:600;font-size:18px;flex:none">ല</span></button>
+</header>
+<div style="padding:12px 24px 12px">
+  <h1 style="margin:0;font-size:28px;font-weight:600;line-height:1.3">നമസ്കാരം, ലക്ഷ്മി</h1>
+  <p style="margin:6px 0 0;font-size:19px;color:#4A5550">എന്താണ് അറിയേണ്ടത്?</p>
+</div>
+<div style="padding:12px 8px 0"><button style="width:100%;min-height:76px;border:0;border-radius:16px;background:transparent;display:flex;align-items:center;gap:16px;padding:0 16px;text-align:left;font-family:'Noto Sans Malayalam','Roboto',system-ui,sans-serif;color:#18201C;">
+      <span style="width:44px;height:44px;border-radius:12px;background:#F1F4F2;color:#1F6B4F;display:flex;align-items:center;justify-content:center;flex:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>
+      <span style="flex:1;font-size:20px;line-height:1.35">ലോണിൽ ഇനി എത്ര അടക്കണം?</span><span style="color:#4A5550;display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+    </button><div style="height:1px;background:#D5DDD9;margin-left:76px"></div><button style="width:100%;min-height:76px;border:0;border-radius:16px;background:transparent;display:flex;align-items:center;gap:16px;padding:0 16px;text-align:left;font-family:'Noto Sans Malayalam','Roboto',system-ui,sans-serif;color:#18201C;">
+      <span style="width:44px;height:44px;border-radius:12px;background:#F1F4F2;color:#1F6B4F;display:flex;align-items:center;justify-content:center;flex:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg></span>
+      <span style="flex:1;font-size:20px;line-height:1.35">എന്റെ സമ്പാദ്യം എത്ര?</span><span style="color:#4A5550;display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+    </button></div>
+<div aria-hidden="true" style="position:absolute;inset:0;background:rgba(10,20,15,.42)"></div>
+<section role="dialog" aria-label="കേൾക്കുന്നു" style="position:absolute;left:0;right:0;bottom:0;height:490px;background:#fff;border-radius:28px 28px 0 0;display:flex;flex-direction:column;align-items:center;padding:12px 24px 24px;box-sizing:border-box">
+  <span aria-hidden="true" style="width:32px;height:4px;border-radius:2px;background:#D5DDD9"></span>
+  <p style="margin:22px 0 0;align-self:flex-start;font-size:18px;font-weight:600;color:#1F6B4F;display:flex;align-items:center;gap:8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>“പറഞ്ഞോളൂ, ഞാൻ കേൾക്കുന്നു”</p>
+  <p aria-live="polite" style="margin:14px 0 0;align-self:flex-start;font-size:32px;font-weight:600;line-height:1.35">ലോണിൽ ഇനി എത്ര<span class="mv" style="display:inline-block;width:3px;height:32px;background:#1F6B4F;margin-left:6px;vertical-align:middle;animation:blink 1s steps(1) infinite"></span></p>
+  <div style="flex:1"></div>
+  <div style="position:relative;width:176px;height:176px;display:flex;align-items:center;justify-content:center">
+    <span aria-hidden="true" style="position:absolute;inset:0;border-radius:50%;background:#CFE9DB;opacity:.45"></span>
+    <span aria-hidden="true" style="position:absolute;inset:24px;border-radius:50%;background:#CFE9DB"></span>
+    <button aria-label="കേൾക്കുന്നു — നിർത്താൻ തൊടുക" style="position:relative;width:96px;height:96px;border:0;border-radius:28px;background:#1F6B4F;display:flex;align-items:center;justify-content:center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+  </div>
+  <div style="flex:1"></div>
+  <div style="width:100%;display:flex;justify-content:space-between;gap:12px">
+    <button style="min-height:56px;padding:0 20px;border:0;border-radius:14px;background:#F1F4F2;color:#18201C;font-family:'Noto Sans Malayalam','Roboto',system-ui,sans-serif;font-size:19px;font-weight:500">റദ്ദാക്കുക</button>
+    <button style="min-height:56px;padding:0 30px;border:0;border-radius:14px;background:#1F6B4F;color:#fff;font-family:'Noto Sans Malayalam','Roboto',system-ui,sans-serif;font-size:19px;font-weight:600">കഴിഞ്ഞു</button>
+  </div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

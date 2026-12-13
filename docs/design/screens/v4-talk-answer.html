@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<title>v4 — answer, indigo with card</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;500;600;700;800&amp;family=Anek+Latin:wght@600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+@keyframes wave{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@keyframes rise{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){.mv{animation:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#17184A;color:#FFFFFF;font-family:'Anek Malayalam',system-ui,sans-serif;display:flex;flex-direction:column;padding:26px 22px 24px">
+  <header style="display:flex;align-items:center;justify-content:space-between">
+    <span style="display:flex;gap:3px;align-items:center" aria-hidden="true"><span style="width:4px;height:12px;border-radius:2px;background:#FF8A3D"></span><span style="width:4px;height:20px;border-radius:2px;background:#FF8A3D"></span><span style="width:4px;height:14px;border-radius:2px;background:#FF8A3D"></span></span>
+    <span style="font-size:14px;font-weight:600;background:rgba(255,255,255,.1);border-radius:999px;padding:4px 12px">നിള വനിത · ലക്ഷ്മി</span>
+  </header>
+
+  <div style="margin-top:22px;font-size:17px;opacity:.55">“ലോണിൽ ഇനി എത്ര അടക്കണം?”</div>
+  <div aria-live="polite" style="margin-top:10px;font-size:32px;font-weight:700;line-height:1.3">ലക്ഷ്മി, ലോണിൽ ഇനി ₹42,500 അടക്കാനുണ്ട്. <span style="opacity:.35">അടുത്ത അടവ് ഡിസംബർ 20-ന്.</span></div>
+
+  <div style="flex:1"></div>
+
+  <div style="position:relative;padding-top:26px">
+    <div aria-hidden="true" style="position:absolute;left:28px;right:28px;top:0;height:40px;border-radius:20px 20px 0 0;background:#3A3C8A;display:flex;align-items:flex-start;justify-content:space-between;padding:8px 16px 0;font-size:13px;color:#C9CAF2"><span>സമ്പാദ്യം</span><span style="font-family:'Anek Latin',sans-serif;font-weight:700">₹18,200</span></div>
+    <div aria-hidden="true" style="position:absolute;left:14px;right:14px;top:13px;height:40px;border-radius:20px 20px 0 0;background:#5A5CB8"></div>
+    <section class="mv" style="position:relative;background:#FFFFFF;color:#17184A;border-radius:24px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;animation:rise .6s ease-out both;box-shadow:0 -6px 24px rgba(0,0,0,.25)">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:17px;font-weight:600">ലോൺ ബാക്കി</span>
+        <span style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#0B7A43"><span style="width:8px;height:8px;border-radius:50%;background:#0B7A43"></span>ഇപ്പോൾ, സംഘത്തിന്റെ കണക്കിൽ നിന്ന്</span>
+      </div>
+      <div style="font-family:'Anek Latin',sans-serif;font-weight:800;font-size:58px;line-height:1;letter-spacing:-0.02em;font-variant-numeric:tabular-nums">₹42,500</div>
+      <div style="display:flex;gap:16px;font-size:15px;color:#4A4C7A"><span>അടുത്ത അടവ് <b style="color:#17184A">20 ഡിസം</b></span><span>തുക <b style="color:#17184A">₹3,200</b></span></div>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <button style="flex:1;min-height:46px;border-radius:23px;border:0;background:#EEEEFA;color:#17184A;font-size:15px;font-weight:600">വീണ്ടും കേൾക്കാം</button>
+        <button style="flex:1;min-height:46px;border-radius:23px;border:0;background:#EEEEFA;color:#17184A;font-size:15px;font-weight:600">എങ്ങനെ കണ്ടെത്തി?</button>
+      </div>
+    </section>
+  </div>
+
+  <footer style="margin-top:16px;display:flex;align-items:center;gap:12px">
+    <button aria-label="പറയുന്നു — തൊട്ടാൽ നിർത്താം" style="flex:1;min-height:60px;border-radius:30px;border:0;background:#FF8A3D;color:#1A1000;display:flex;align-items:center;justify-content:center;gap:12px;font-size:17px;font-weight:700">
+      <span style="display:flex;gap:3px;align-items:center" aria-hidden="true">
+        <span class="mv" style="width:4px;height:20px;border-radius:2px;background:#1A1000;animation:wave .9s ease-in-out infinite"></span>
+        <span class="mv" style="width:4px;height:28px;border-radius:2px;background:#1A1000;animation:wave .9s ease-in-out .15s infinite"></span>
+        <span class="mv" style="width:4px;height:18px;border-radius:2px;background:#1A1000;animation:wave .9s ease-in-out .3s infinite"></span>
+      </span>
+      പറയുന്നു · തൊട്ടാൽ നിർത്താം
+    </button>
+    <button style="min-height:60px;padding:0 20px;border-radius:30px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#FFFFFF;font-size:17px;font-weight:600">മതി</button>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

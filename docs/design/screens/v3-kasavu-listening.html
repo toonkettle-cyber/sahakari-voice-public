@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<title>v3 kasavu — listening</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Malayalam:wght@400;500;600;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+a{color:#0F4C4A}a:hover{color:#0a3634}
+@keyframes zari{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.45);opacity:0}}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.mv{animation:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F7F1E3;color:#1B1A17;font-family:'Noto Serif Malayalam',Fraunces,serif;display:flex;flex-direction:column">
+  <div aria-hidden="true" style="height:14px;border-bottom:1px solid #B8892E;box-shadow:0 4px 0 -2px #F7F1E3, 0 5px 0 -2px #B8892E"></div>
+  <header style="display:flex;align-items:baseline;gap:8px;padding:18px 26px 0">
+    <span style="font-weight:600;font-size:17px">സഹകാരി</span>
+    <span style="font-family:Inter,sans-serif;font-size:12px;color:#6E6250">Nila Vanitha Co-op</span>
+  </header>
+
+  <main style="flex:1;padding:22px 28px 0;display:flex;flex-direction:column;align-items:center;gap:18px;overflow:hidden;text-align:center">
+    <div>
+      <div style="font-family:Fraunces,serif;font-style:italic;font-size:15px;color:#6E6250">Good morning,</div>
+      <div style="font-size:32px;font-weight:600;line-height:1.25">ലക്ഷ്മി</div>
+    </div>
+    <a href="#" style="display:flex;align-items:center;gap:8px;font-size:15px;color:#0F4C4A;text-decoration:none;border-bottom:1px solid #B8892E;padding-bottom:2px">ഓഫീസിൽ നിന്ന് ഒരു സന്ദേശം ഉണ്ട്</a>
+
+    <div style="position:relative;width:230px;height:230px;margin-top:8px;display:flex;align-items:center;justify-content:center">
+      <span class="mv" style="position:absolute;inset:30px;border-radius:50%;border:1px solid #B8892E;animation:zari 2s ease-out infinite"></span>
+      <span class="mv" style="position:absolute;inset:30px;border-radius:50%;border:1px solid #B8892E;animation:zari 2s ease-out .5s infinite"></span>
+      <span class="mv" style="position:absolute;inset:30px;border-radius:50%;border:1px solid #B8892E;animation:zari 2s ease-out 1s infinite"></span>
+      <span class="mv" style="position:absolute;inset:30px;border-radius:50%;border:1px solid #B8892E;animation:zari 2s ease-out 1.5s infinite"></span>
+      <button aria-label="Listening — tap when done" style="position:relative;width:140px;height:140px;border-radius:50%;border:2px solid #B8892E;background:#0F4C4A;box-shadow:0 0 0 6px #F7F1E3, 0 0 0 7px #D9C9A3;display:flex;align-items:center;justify-content:center">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#E3C27A" stroke-width="1.6" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+      </button>
+    </div>
+
+    <div aria-live="polite" style="min-height:90px">
+      <div style="font-size:28px;font-weight:500;line-height:1.4">ലോണിൽ ഇനി എത്ര<span class="mv" style="display:inline-block;width:2px;height:28px;background:#B8892E;margin-left:4px;vertical-align:middle;animation:blink 1s steps(1) infinite"></span></div>
+      <div style="font-family:Fraunces,serif;font-style:italic;font-size:14px;color:#6E6250">I'm listening…</div>
+    </div>
+  </main>
+
+  <footer style="padding:6px 26px 22px;display:flex;justify-content:center;gap:24px;font-family:Inter,sans-serif;font-size:13px">
+    <a href="#">I'm done</a><a href="#">Type instead</a>
+  </footer>
+  <div aria-hidden="true" style="height:14px;border-top:1px solid #B8892E;box-shadow:0 -4px 0 -2px #F7F1E3, 0 -5px 0 -2px #B8892E"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

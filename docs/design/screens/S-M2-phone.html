@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<title>Phone number — spoken read-back</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Malayalam:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+a{color:#0b6b3a}a:hover{color:#084f2b}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FBF8F1;color:#1A1F1B;font-family:'Noto Sans Malayalam',Inter,system-ui,sans-serif;display:flex;flex-direction:column">
+  <header style="padding:18px 18px 10px;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <button aria-label="Back to society" style="width:44px;height:44px;border-radius:12px;border:1px solid #E7E1D3;background:#fff;display:flex;align-items:center;justify-content:center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1F1B" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+      </button>
+      <div style="font-size:14px;color:#4F5A52;line-height:1.3">നിള വനിതാ സഹകരണ സംഘം<span style="display:block;font-size:12px;font-family:Inter,sans-serif">Nila Vanitha Co-op</span></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;font-family:Inter,sans-serif;font-size:12px;color:#4F5A52">
+      <span style="width:6px;height:6px;border-radius:3px;background:#0b6b3a"></span>
+      <span style="width:22px;height:6px;border-radius:3px;background:#0b6b3a"></span>
+      <span style="width:6px;height:6px;border-radius:3px;background:#D9D2C1"></span>
+      <span style="width:6px;height:6px;border-radius:3px;background:#D9D2C1"></span>
+      <span style="margin-left:6px">Step 2 of 4 · Phone</span>
+    </div>
+    <h1 style="margin:0;font-size:26px;line-height:1.3">നിങ്ങളുടെ ഫോൺ നമ്പർ</h1>
+    <div style="font-size:14px;color:#4F5A52;font-family:Inter,sans-serif;margin-top:-6px">Your phone number. Say it, or type it.</div>
+  </header>
+
+  <main style="flex:1;padding:6px 18px;display:flex;flex-direction:column;gap:14px;overflow:hidden">
+    <label for="ph" style="font-size:13px;color:#4F5A52;font-family:Inter,sans-serif">Mobile number</label>
+    <input id="ph" inputmode="numeric" value="98470 12041" style="margin-top:-8px;height:68px;border-radius:14px;border:2px solid #0b6b3a;background:#fff;padding:0 16px;font-family:Inter,sans-serif;font-size:32px;font-weight:600;letter-spacing:0.06em;color:#1A1F1B;font-variant-numeric:tabular-nums">
+
+    <section aria-live="polite" style="background:#fff;border:1px solid #E7E1D3;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#4F5A52;font-family:Inter,sans-serif">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0b6b3a" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7"></path></svg>Reading it back to you
+      </div>
+      <div style="font-size:18px;line-height:1.6">ഒമ്പത് എട്ട് നാല് ഏഴ് പൂജ്യം — ഒന്ന് രണ്ട് പൂജ്യം നാല് ഒന്ന്. ശരിയാണോ?</div>
+      <div style="font-size:13px;color:#4F5A52;font-family:Inter,sans-serif">9 8 4 7 0 — 1 2 0 4 1. Is that right?</div>
+      <div style="display:flex;gap:8px">
+        <button style="flex:1;min-height:52px;border-radius:12px;border:0;background:#0b6b3a;color:#fff;font-size:17px;font-weight:600">ശരി · Yes</button>
+        <button style="flex:1;min-height:52px;border-radius:12px;border:1px solid #D9D2C1;background:#fff;font-size:16px">തിരുത്തുക · Fix</button>
+      </div>
+    </section>
+
+    <div style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#4F5A52;font-family:Inter,sans-serif;line-height:1.5">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5A52" stroke-width="2" style="flex:none;margin-top:2px" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+      <span>Family members can share one phone. Each person has her own PIN, so no one sees another's account.</span>
+    </div>
+  </main>
+
+  <footer style="padding:14px 18px 22px;border-top:1px solid #E7E1D3;background:#fff;display:flex;align-items:center;gap:14px">
+    <button aria-label="Say your phone number" style="width:64px;height:64px;flex:none;border-radius:50%;border:0;background:#0b6b3a;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px #E3F2E8">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+    </button>
+    <div style="font-size:16px;font-weight:600;line-height:1.4">നമ്പർ പറയൂ<span style="display:block;font-weight:400;font-size:13px;color:#4F5A52;font-family:Inter,sans-serif">Say your number, digit by digit</span></div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

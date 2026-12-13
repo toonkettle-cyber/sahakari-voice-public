@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<title>v3 kasavu — answer while speaking</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Malayalam:wght@400;500;600;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+a{color:#0F4C4A}a:hover{color:#0a3634}
+@keyframes bar{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion: reduce){.mv{animation:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F7F1E3;color:#1B1A17;font-family:'Noto Serif Malayalam',Fraunces,serif;display:flex;flex-direction:column">
+  <div aria-hidden="true" style="height:14px;border-bottom:1px solid #B8892E;box-shadow:0 4px 0 -2px #F7F1E3, 0 5px 0 -2px #B8892E"></div>
+  <header style="display:flex;align-items:baseline;gap:8px;padding:18px 26px 0">
+    <span style="font-weight:600;font-size:17px">സഹകാരി</span>
+    <span style="font-family:Inter,sans-serif;font-size:12px;color:#6E6250">Nila Vanitha Co-op</span>
+  </header>
+
+  <main style="flex:1;padding:18px 28px 0;display:flex;flex-direction:column;gap:16px;overflow:hidden">
+    <div style="align-self:flex-end;text-align:right;font-family:Fraunces,serif;font-style:italic;font-size:15px;color:#6E6250">“<span style="font-family:'Noto Serif Malayalam',serif;font-style:normal">ലോണിൽ ഇനി എത്ര അടക്കണം?</span>”</div>
+
+    <section aria-live="polite" style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-size:23px;font-weight:500;line-height:1.5">ലക്ഷ്മി, ലോണിൽ ഇനി</div>
+      <div style="font-family:Fraunces,serif;font-weight:600;font-size:60px;line-height:1;letter-spacing:-0.02em;font-variant-numeric:lining-nums tabular-nums">₹42,500</div>
+      <div aria-hidden="true" style="width:72px;height:1px;background:#B8892E"></div>
+      <div style="font-size:23px;font-weight:500;line-height:1.5">അടക്കാനുണ്ട്. <span style="color:#B3A68B">അടുത്ത അടവ് ഡിസംബർ 20-ന്, ₹3,200.</span></div>
+      <div style="font-family:Inter,sans-serif;font-size:12px;color:#6E6250;line-height:1.5">Lakshmi, ₹42,500 is left on your loan. Next instalment ₹3,200 on 20 Dec.</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:4px;font-family:Inter,sans-serif;font-size:12px;color:#0F4C4A">
+        <span aria-hidden="true" style="width:7px;height:7px;background:#B8892E;transform:rotate(45deg)"></span>Live from your society's records · just now
+        <a href="#" style="margin-left:auto;color:#6E6250">How I found this</a>
+      </div>
+    </section>
+
+    <nav aria-label="Ask next" style="display:flex;flex-direction:column;margin-top:4px">
+      <div style="font-family:Inter,sans-serif;font-size:11px;letter-spacing:.14em;color:#6E6250;margin-bottom:4px">YOU COULD ALSO ASK</div>
+      <a href="#" style="display:flex;justify-content:space-between;align-items:center;min-height:48px;border-top:1px solid #D9C9A3;color:#1B1A17;text-decoration:none;font-size:18px">അടുത്ത അടവ് എന്നാണ്? <span style="color:#B8892E">›</span></a>
+      <a href="#" style="display:flex;justify-content:space-between;align-items:center;min-height:48px;border-top:1px solid #D9C9A3;color:#1B1A17;text-decoration:none;font-size:18px">5000 അധികം അടച്ചാലോ? <span style="color:#B8892E">›</span></a>
+      <a href="#" style="display:flex;justify-content:space-between;align-items:center;min-height:48px;border-top:1px solid #D9C9A3;border-bottom:1px solid #D9C9A3;color:#1B1A17;text-decoration:none;font-size:18px">സമ്പാദ്യം എത്ര? <span style="color:#B8892E">›</span></a>
+    </nav>
+  </main>
+
+  <footer style="padding:10px 26px 18px;display:flex;align-items:center;gap:16px">
+    <button aria-label="Speaking — tap to interrupt" style="width:76px;height:76px;flex:none;border-radius:50%;border:2px solid #B8892E;background:#0F4C4A;box-shadow:0 0 0 5px #F7F1E3, 0 0 0 6px #D9C9A3;display:flex;align-items:center;justify-content:center;gap:4px">
+      <span class="mv" style="width:4px;height:22px;border-radius:2px;background:#E3C27A;animation:bar .9s ease-in-out infinite"></span>
+      <span class="mv" style="width:4px;height:30px;border-radius:2px;background:#E3C27A;animation:bar .9s ease-in-out .15s infinite"></span>
+      <span class="mv" style="width:4px;height:24px;border-radius:2px;background:#E3C27A;animation:bar .9s ease-in-out .3s infinite"></span>
+      <span class="mv" style="width:4px;height:16px;border-radius:2px;background:#E3C27A;animation:bar .9s ease-in-out .45s infinite"></span>
+    </button>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:16px;font-weight:600">പറയുന്നു…</div>
+      <div style="font-family:Inter,sans-serif;font-size:12px;color:#6E6250">Tap to interrupt · <a href="#">Hear again</a> · <a href="#">Quiet</a></div>
+    </div>
+  </footer>
+  <div aria-hidden="true" style="height:14px;border-top:1px solid #B8892E;box-shadow:0 -4px 0 -2px #F7F1E3, 0 -5px 0 -2px #B8892E"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

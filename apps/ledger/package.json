@@ -1,0 +1,15 @@
+{
+  "name": "@sahakari/ledger",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "SocietyLedger (DEMO): a fictional counter app standing in for a society's own core-banking software",
+  "type": "module",
+  "main": "app.js",
+  "dependencies": {
+    "@sahakari/bridge": "0.1.0",
+    "@sahakari/seed": "0.1.0",
+    "@sahakari/shared": "0.1.0",
+    "express": "^5.1.0"
+  }
+}

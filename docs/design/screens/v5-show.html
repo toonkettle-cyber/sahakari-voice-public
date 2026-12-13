@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<title>v5 — show at the office</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+@keyframes blink{50%{opacity:0}}
+@keyframes wv{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion: reduce){.mv{animation:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FFFFFF;color:#18201C;font-family:'Noto Sans Malayalam','Roboto',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;position:relative">
+<header style="height:64px;flex:none;display:flex;align-items:center;gap:4px;padding:0 4px"><button aria-label="തിരികെ" style="width:48px;height:48px;border:0;border-radius:50%;background:transparent;color:#18201C;display:flex;align-items:center;justify-content:center;padding:0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span style="font-family:'Noto Sans Malayalam','Roboto',system-ui,sans-serif;font-size:18px;font-weight:500;color:#18201C">ഓഫീസിൽ കാണിക്കാൻ</span></header>
+<main style="flex:1;display:flex;flex-direction:column;padding:4px 20px 24px">
+  <section style="flex:1;border-radius:24px;background:#1F6B4F;color:#fff;padding:24px;display:flex;flex-direction:column">
+    <div style="display:flex;align-items:center;gap:12px">
+      <span style="width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600">ല</span>
+      <div style="display:flex;flex-direction:column"><span style="font-size:23px;font-weight:600">ലക്ഷ്മി</span><span style="font-family:'Roboto','Noto Sans Malayalam',system-ui,sans-serif;font-size:17px;opacity:.9">അംഗം ••2041</span></div>
+    </div>
+    <div style="flex:1"></div>
+    <span style="font-size:19px;opacity:.92">ലോൺ ബാക്കി</span>
+    <span style="font-family:'Roboto','Noto Sans Malayalam',system-ui,sans-serif;font-size:60px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.1">₹42,500</span>
+    <span style="font-size:18px;opacity:.92;margin-top:10px">അടുത്ത അടവ് · 20 ഡിസം · ₹3,200</span>
+    <div style="flex:1"></div>
+    <div style="height:1px;background:rgba(255,255,255,.25)"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:8px">
+      <span style="display:flex;flex-direction:column;gap:2px;font-size:16px;opacity:.92"><span>നിള വനിത സംഘം</span><span>12 ഡിസം 2026</span></span>
+      <span aria-label="ഇപ്പോഴത്തെ സമയം" style="font-family:'Roboto','Noto Sans Malayalam',system-ui,sans-serif;font-size:28px;font-weight:500;font-variant-numeric:tabular-nums;background:#fff;color:#1F6B4F;border-radius:12px;padding:6px 12px">12:52:<span class="mv" style="animation:blink 1s steps(1) infinite">31</span></span>
+    </div>
+  </section>
+  <p style="margin:14px 0 0;font-size:17px;color:#4A5550;line-height:1.5;text-align:center">ഓടുന്ന സമയം — ഇത് ഇപ്പോഴത്തെ കണക്കാണ്, സ്ക്രീൻഷോട്ട് അല്ല.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Control room</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Malayalam:wght@400;600&amp;family=Noto+Sans+Devanagari:wght@400;600&amp;display=swap">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;border:1px solid #E7E1D3;border-radius:12px;background:#fff}
+.t th{font-size:12px;font-weight:600;color:#4F5A52;text-align:left;padding:9px 12px;background:#F6F2E8;border-bottom:1px solid #E7E1D3}
+.t td{font-size:13px;padding:9px 12px;border-bottom:1px solid #EFEADF}
+.t tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="min-height:860px;background:#F4F1EA;color:#1A1F1B;font-family:Inter,system-ui,sans-serif">
+  <header style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:12px 24px;background:#1A1F1B;color:#fff">
+    <div style="font-weight:700;font-size:17px">Sahakari · Control room</div>
+    <div style="font-size:13px;opacity:.8">3 societies · sample data</div>
+    <div style="margin-left:auto;display:flex;gap:8px">
+      <button style="min-height:36px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:13px">Resilience drill</button>
+      <button style="min-height:36px;padding:0 12px;border-radius:8px;border:0;background:#fff;color:#1A1F1B;font-size:13px;font-weight:600">Reset demo</button>
+    </div>
+  </header>
+
+  <main style="max-width:1440px;margin:0 auto;padding:20px 24px;display:flex;flex-direction:column;gap:16px">
+    <div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:12px">
+      <div style="background:#fff;border:1px solid #E7E1D3;border-radius:14px;padding:14px 16px"><div style="font-size:12px;color:#4F5A52">Questions today</div><div style="font-size:26px;font-weight:700">[N]</div><div style="font-size:12px;color:#4F5A52">App · Missed call · Notices heard</div></div>
+      <div style="background:#fff;border:1px solid #E7E1D3;border-radius:14px;padding:14px 16px"><div style="font-size:12px;color:#4F5A52">Answered live</div><div style="font-size:26px;font-weight:700">[%]</div><div style="font-size:12px;color:#4F5A52">rest: today's close / saved copy</div></div>
+      <div style="background:#fff;border:1px solid #E7E1D3;border-radius:14px;padding:14px 16px"><div style="font-size:12px;color:#4F5A52">Median answer time</div><div style="font-size:26px;font-weight:700">[s]</div><div style="font-size:12px;color:#4F5A52">question to spoken answer</div></div>
+      <div style="background:#fff;border:1px solid #E7E1D3;border-radius:14px;padding:14px 16px"><div style="font-size:12px;color:#4F5A52">Office visits avoided</div><div style="font-size:26px;font-weight:700">[N]</div><div style="font-size:12px;color:#4F5A52">answered without a trip or call</div></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:12px">
+      <section style="background:#fff;border:1px solid #E7E1D3;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="font-weight:700;font-size:16px;font-family:'Noto Sans Malayalam',Inter,sans-serif">നിള വനിതാ സംഘം</div><span style="font-size:11px;font-weight:700;border:1.5px solid #1A1F1B;border-radius:6px;padding:2px 6px">STANDARD</span></div>
+        <div style="font-size:13px;color:#4F5A52">Bridge Box (own UPS) · SQL view</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#0b5a31"><span style="width:8px;height:8px;border-radius:50%;background:#0b6b3a"></span>Online · broadband</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><button style="min-height:36px;padding:0 10px;border-radius:8px;border:1px solid #D9D2C1;background:#fff;font-size:13px">Server: on</button><button style="min-height:36px;padding:0 10px;border-radius:8px;border:1px solid #D9D2C1;background:#fff;font-size:13px">Internet: broadband</button><button style="min-height:36px;padding:0 10px;border-radius:8px;border:1px solid #D9D2C1;background:#fff;font-size:13px">Mode: STRICT</button></div>
+      </section>
+      <section style="background:#fff;border:2px solid #0b6b3a;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="font-weight:700;font-size:16px;font-family:'Noto Sans Malayalam',Inter,sans-serif">പെരിയാർ മഹിളാ സംഘം</div><span style="font-size:11px;font-weight:700;border:1.5px solid #1A1F1B;border-radius:6px;padding:2px 6px">LITE</span></div>
+        <div style="font-size:13px;color:#4F5A52">Office PC (paired VM) · SocietyLedger export</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#0b5a31"><span style="width:8px;height:8px;border-radius:50%;background:#0b6b3a"></span>Online · real Windows bridge</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><button style="min-height:36px;padding:0 10px;border-radius:8px;border:1px solid #D9D2C1;background:#fff;font-size:13px">PC: on</button><button style="min-height:36px;padding:0 10px;border-radius:8px;border:1px solid #D9D2C1;background:#fff;font-size:13px">Internet: 4G</button><button style="min-height:36px;padding:0 10px;border-radius:8px;border:1px solid #D9D2C1;background:#fff;font-size:13px">Mode: RESILIENT</button></div>
+      </section>
+      <section style="background:#fff;border:1px solid #E7E1D3;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="font-weight:700;font-size:16px;font-family:'Noto Sans Devanagari',Inter,sans-serif">गोमती महिला समिति</div><span style="font-size:11px;font-weight:700;border:1.5px solid #1A1F1B;border-radius:6px;padding:2px 6px">LITE</span></div>
+        <div style="font-size:13px;color:#4F5A52">Office PC · nightly CSV (Hindi columns)</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#1F4E9C"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"></ellipse><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"></path></svg>PC off · answering from saved copy (2 h)</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><button style="min-height:36px;padding:0 10px;border-radius:8px;border:1px solid #D9D2C1;background:#fff;font-size:13px">PC: off</button><button style="min-height:36px;padding:0 10px;border-radius:8px;border:1px solid #D9D2C1;background:#fff;font-size:13px">Internet: offline</button><button style="min-height:36px;padding:0 10px;border-radius:8px;border:1px solid #D9D2C1;background:#fff;font-size:13px">Mode: RESILIENT</button></div>
+      </section>
+    </div>
+
+    <section style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-weight:700;font-size:16px">Live activity</div><div style="font-size:12px;color:#4F5A52">No names, no balances are ever logged</div></div>
+      <table class="t">
+        <thead><tr>
+          <th scope="col" style="width:12%">Time</th>
+          <th scope="col" style="width:18%">Society</th>
+          <th scope="col" style="width:14%">Channel</th>
+          <th scope="col" style="width:22%">Question</th>
+          <th scope="col" style="width:20%">Source</th>
+          <th scope="col" style="width:14%;text-align:right">Answer time</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>11:42:08</td><td>Nila (A)</td><td>App</td><td>Loan balance</td><td style="color:#0b5a31;font-weight:600">● Live</td><td style="text-align:right">1.4 s</td></tr>
+          <tr><td>11:41:51</td><td>Periyar (B)</td><td>Missed call</td><td>Next due date</td><td style="color:#0b5a31;font-weight:600">● Live</td><td style="text-align:right">1.9 s</td></tr>
+          <tr><td>11:40:30</td><td>Gomti (C)</td><td>App</td><td>Savings</td><td style="color:#1F4E9C;font-weight:600">Saved copy · 2 h</td><td style="text-align:right">0.6 s</td></tr>
+          <tr><td>11:39:12</td><td>Periyar (B)</td><td>App</td><td>Out of scope (send money)</td><td style="color:#4F5A52">Not asked · boundary</td><td style="text-align:right">0.2 s</td></tr>
+          <tr><td>11:38:47</td><td>Nila (A)</td><td>Notice</td><td>Due reminder heard</td><td style="color:#4F5A52">—</td><td style="text-align:right">—</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

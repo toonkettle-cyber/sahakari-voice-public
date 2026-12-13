@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<title>v2 — login as a conversation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+a{color:#0E5C36}a:hover{color:#09442a}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion: reduce){.mv{animation:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FBF6EC;color:#1C1A15;font-family:'Baloo Chettan 2',Inter,system-ui,sans-serif;display:flex;flex-direction:column">
+  <header style="display:flex;align-items:center;gap:8px;padding:18px 22px 6px">
+    <span style="width:10px;height:10px;border-radius:50%;background:#0E5C36;box-shadow:0 0 0 4px #DDEBDF"></span>
+    <span style="font-weight:700;font-size:17px">സഹകാരി</span>
+    <span style="margin-left:auto;font-family:Inter,sans-serif;font-size:12px;color:#6B6455">1 of 4</span>
+  </header>
+
+  <main style="flex:1;padding:18px 26px 0;display:flex;flex-direction:column;gap:20px;overflow:hidden">
+    <section style="display:flex;flex-direction:column;gap:4px">
+      <div style="font-size:18px;color:#6B6455;font-weight:500">സുപ്രഭാതം!</div>
+      <div style="font-size:28px;font-weight:600;line-height:1.35">ഞാൻ സഹകാരി. നിങ്ങളുടെ സംഘത്തിന്റെ പേര് പറയാമോ?</div>
+      <div style="font-family:Inter,sans-serif;font-size:13px;color:#6B6455">Good morning! I'm Sahakari. Could you tell me your society's name?</div>
+    </section>
+
+    <div style="align-self:flex-end;text-align:right">
+      <div style="font-size:20px;color:#6B6455">“നിള വനിത”</div>
+      <div style="font-family:Inter,sans-serif;font-size:11px;color:#8A8372">you said</div>
+    </div>
+
+    <section aria-live="polite" style="display:flex;flex-direction:column;gap:12px">
+      <div style="font-size:26px;font-weight:600;line-height:1.35">നിള വനിതാ സഹകരണ സംഘം, അല്ലേ?</div>
+      <div style="font-family:Inter,sans-serif;font-size:13px;color:#6B6455;margin-top:-8px">Nila Vanitha Co-operative Society, right?</div>
+      <div style="display:flex;gap:10px">
+        <button style="flex:1;min-height:58px;border-radius:29px;border:0;background:#0E5C36;color:#fff;font-size:20px;font-weight:600">ശരി</button>
+        <button style="flex:1;min-height:58px;border-radius:29px;border:1.5px solid #E5DCC8;background:#fff;font-size:20px;color:#1C1A15">അല്ല</button>
+      </div>
+      <a href="#" style="font-family:Inter,sans-serif;font-size:13px;align-self:flex-start">Show me the list instead</a>
+    </section>
+  </main>
+
+  <footer style="padding:10px 22px 26px;display:flex;flex-direction:column;align-items:center;gap:8px">
+    <div style="width:132px;height:132px;display:flex;align-items:center;justify-content:center">
+      <button class="mv" aria-label="Say yes or no" style="width:104px;height:104px;border-radius:50%;border:0;background:#0E5C36;box-shadow:0 0 0 10px #DDEBDF, inset 0 -8px 18px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;animation:breathe 3.2s ease-in-out infinite">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F4C66B" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+      </button>
+    </div>
+    <div style="font-size:16px;font-weight:600">“ശരി” എന്ന് പറഞ്ഞാൽ മതി <span style="font-family:Inter,sans-serif;font-weight:400;font-size:12px;color:#6B6455">just say yes</span></div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

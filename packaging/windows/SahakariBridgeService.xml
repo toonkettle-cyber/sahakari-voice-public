@@ -1,0 +1,29 @@
+<!--
+  WinSW v2.12.0 service definition for Sahakari Bridge. The installer copies WinSW-x64.exe next to
+  this file as SahakariBridgeService.exe (WinSW reads the XML with the same base name).
+  Runs as NT AUTHORITY\LocalService (WinSW v2 <serviceaccount> syntax), never as Administrator or
+  SYSTEM. On stop, WinSW sends Ctrl+C (the bridge shuts down cleanly), then kills it after 10 s.
+  Logs: the bridge writes its own daily files to %ProgramData%\Sahakari\logs (7 kept); WinSW's
+  wrapper log goes to the same folder, rolled by size (3 kept).
+-->
+<service>
+  <id>SahakariBridge</id>
+  <name>Sahakari Bridge</name>
+  <description>Reads this society's records read-only and answers members' questions through the Sahakari cloud. Outbound connection only; local status page at http://127.0.0.1:7070</description>
+  <executable>%BASE%\sahakari-bridge.exe</executable>
+  <startmode>Automatic</startmode>
+  <onfailure action="restart" delay="5 sec"/>
+  <onfailure action="restart" delay="10 sec"/>
+  <onfailure action="restart" delay="30 sec"/>
+  <resetfailure>1 hour</resetfailure>
+  <stoptimeout>10 sec</stoptimeout>
+  <serviceaccount>
+    <domain>NT AUTHORITY</domain>
+    <user>LocalService</user>
+  </serviceaccount>
+  <logpath>%ProgramData%\Sahakari\logs</logpath>
+  <log mode="roll-by-size">
+    <sizeThreshold>1024</sizeThreshold>
+    <keepFiles>3</keepFiles>
+  </log>
+</service>

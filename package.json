@@ -1,0 +1,38 @@
+{
+  "name": "sahakari-voice",
+  "version": "0.4.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "Voice-first Malayalam answers for Kerala co-operative society members",
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "seed",
+    "bridge",
+    "cloud",
+    "apps/ledger",
+    "web"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start:cloud": "node cloud/server.js",
+    "start:bridge": "node bridge/index.js",
+    "office:dev": "node scripts/office-dev.js",
+    "demo:local": "node scripts/demo-local.js",
+    "seed": "node seed/seed.js",
+    "build:web": "npm run build -w web",
+    "dev:web": "npm run dev -w web",
+    "icons": "node scripts/make-icons.js",
+    "test:all": "npm run build:web && node --disable-warning=ExperimentalWarning --test --test-reporter=spec \"test/**/*.test.js\"",
+    "start:ledger": "node apps/ledger/server.js",
+    "ledger:a": "node apps/ledger/server.js --mode=sql --society=A --port=7171",
+    "ledger:b": "node apps/ledger/server.js --mode=csv --society=B --port=7172",
+    "build:windows": "powershell -NoProfile -ExecutionPolicy Bypass -File packaging/windows/build-windows.ps1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "postject": "^1.0.0-alpha.6"
+  }
+}

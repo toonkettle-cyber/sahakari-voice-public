@@ -1,0 +1,10 @@
+{
+  "name": "@sahakari/bridge",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@sahakari/shared": "0.1.0"
+  }
+}

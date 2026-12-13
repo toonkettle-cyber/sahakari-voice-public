@@ -1,0 +1,29 @@
+<!--
+  WinSW v2.12.0 service definition for SocietyLedger (DEMO, fictional counter software).
+  The installer fills in @EXPORT_DIR@ and saves this as SocietyLedgerService.xml next to
+  SocietyLedgerService.exe (WinSW). Runs as NT AUTHORITY\NetworkService: a DIFFERENT account from
+  the Sahakari Bridge (LocalService), so on this PC only the ledger can write the export and the
+  bridge can only read it. Listens on 127.0.0.1:7171 only.
+-->
+<service>
+  <id>SocietyLedgerDemo</id>
+  <name>SocietyLedger (demo)</name>
+  <description>DEMO counter software with fictional data. Serves http://127.0.0.1:7171 on this PC only and writes members.csv + loans.csv for the Sahakari Bridge.</description>
+  <executable>%BASE%\societyledger.exe</executable>
+  <arguments>--mode=csv --society=B --port=7171 --host=127.0.0.1 --db="%ProgramData%\SocietyLedger\ledger-b.sqlite" --export-dir="@EXPORT_DIR@"</arguments>
+  <startmode>Automatic</startmode>
+  <onfailure action="restart" delay="5 sec"/>
+  <onfailure action="restart" delay="10 sec"/>
+  <onfailure action="restart" delay="30 sec"/>
+  <resetfailure>1 hour</resetfailure>
+  <stoptimeout>10 sec</stoptimeout>
+  <serviceaccount>
+    <domain>NT AUTHORITY</domain>
+    <user>NetworkService</user>
+  </serviceaccount>
+  <logpath>%ProgramData%\SocietyLedger\logs</logpath>
+  <log mode="roll-by-size">
+    <sizeThreshold>1024</sizeThreshold>
+    <keepFiles>3</keepFiles>
+  </log>
+</service>

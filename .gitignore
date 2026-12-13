@@ -1,0 +1,16 @@
+node_modules/
+.env
+data/
+*.sqlite
+*.sqlite-journal
+dist/
+.env.*
+!.env.example
+*.exe
+bridge.json
+*pairing-token*
+bridge/service/office-dist/
+
+# Sha's print drafts and finale PDFs (local only)
+docs/finale/print-pack/
+docs/finale/*.pdf

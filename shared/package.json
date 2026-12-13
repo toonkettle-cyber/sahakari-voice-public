@@ -1,0 +1,18 @@
+{
+  "name": "@sahakari/shared",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "protocol.js",
+  "exports": {
+    ".": "./protocol.js",
+    "./intent": "./intent.js",
+    "./shadowGuard": "./shadowGuard.js",
+    "./operatorCommands": "./operatorCommands.js",
+    "./officeProtocol": "./officeProtocol.js",
+    "./officeIntent": "./officeIntent.js",
+    "./slipParser": "./slipParser.js",
+    "./cashParser": "./cashParser.js"
+  }
+}

@@ -1,0 +1,4 @@
+Noto Sans Malayalam, Noto Sans Devanagari (Google / Noto project) and Roboto (Google) are licensed
+under the SIL Open Font License, Version 1.1 — https://openfontlicense.org
+Files are the Google Fonts woff2 subsets (Malayalam, Devanagari, Latin), self-hosted so the app
+renders its text offline. They are cached in the service worker's app shell.

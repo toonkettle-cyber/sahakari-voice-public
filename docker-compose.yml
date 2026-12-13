@@ -1,0 +1,213 @@
+# `docker compose up` works with no .env file: every variable has a demo default.
+services:
+  cloud:
+    build: .
+    image: sahakari-voice:dev
+    command: ["node", "cloud/server.js"]
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      PORT: "8080"
+      HOST: "0.0.0.0"
+      SOCIETY_A_PAIRING_TOKEN: ${SOCIETY_A_PAIRING_TOKEN:-dev-pair-society-a}
+      SOCIETY_A_MODE: ${SOCIETY_A_MODE:-STRICT}
+      SOCIETY_B_PAIRING_TOKEN: ${SOCIETY_B_PAIRING_TOKEN:-dev-pair-society-b}
+      SOCIETY_B_MODE: ${SOCIETY_B_MODE:-RESILIENT}
+      SOCIETY_C_PAIRING_TOKEN: ${SOCIETY_C_PAIRING_TOKEN:-dev-pair-society-c}
+      SOCIETY_C_MODE: ${SOCIETY_C_MODE:-RESILIENT}
+      SOCIETY_D_PAIRING_TOKEN: ${SOCIETY_D_PAIRING_TOKEN:-dev-pair-society-d}
+      SOCIETY_D_MODE: ${SOCIETY_D_MODE:-RESILIENT}
+      # AES-256-GCM key for the RESILIENT cloud cache. Demo default; set your own outside the demo.
+      CACHE_KEY: ${CACHE_KEY:-dev-only-cache-key-change-me}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-}
+      SUBQ_API_KEY: ${SUBQ_API_KEY:-}
+      SARVAM_LLM_MODEL: ${SARVAM_LLM_MODEL:-}
+      GUARD_TTS: ${GUARD_TTS:-deidentified}
+      IVR_PROVIDER_KEY: ${IVR_PROVIDER_KEY:-}
+      STT_PROVIDER: ${STT_PROVIDER:-browser}
+      STT_API_KEY: ${STT_API_KEY:-}
+      TTS_PROVIDER: ${TTS_PROVIDER:-browser}
+      TTS_API_KEY: ${TTS_API_KEY:-}
+      SARVAM_STT_MODEL: ${SARVAM_STT_MODEL:-}
+      SARVAM_TTS_MODEL: ${SARVAM_TTS_MODEL:-}
+      SARVAM_TTS_SPEAKER: ${SARVAM_TTS_SPEAKER:-}
+      # 1 = serve the step 1 dev test page at /test. Off in the demo build.
+      DEMO_TEST: ${DEMO_TEST:-0}
+      # Public demo mode (judge's guide, auto-revert toggles, Reset demo). Hosted demo only.
+      DEMO_PUBLIC: ${DEMO_PUBLIC:-0}
+      DEMO_DECK_URL: ${DEMO_DECK_URL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:-}
+      # finale = demo values for strangers (60/120 per hour, PIN lock 2 min, idle 3 min). Empty locally.
+      DEMO_MODE: ${DEMO_MODE:-}
+      # Operator console login (/operator). Unset locally: open, like the admin.
+      OPERATOR_PASSWORD_HASH: ${OPERATOR_PASSWORD_HASH:-}
+      SESSION_IDLE_MS: ${SESSION_IDLE_MS:-300000}
+      AUDIT_RETENTION_DAYS: ${AUDIT_RETENTION_DAYS:-90}
+      # Admin links to each society's counter software (SocietyLedger demo), as the browser sees it.
+      SOCIETY_A_LEDGER_URL: ${SOCIETY_A_LEDGER_URL:-http://localhost:7171}
+      SOCIETY_B_LEDGER_URL: ${SOCIETY_B_LEDGER_URL:-http://localhost:7172}
+      # 1 = also show the old admin "record a repayment" control for societies that have a ledger link
+      ADMIN_CLERK_EDIT: ${ADMIN_CLERK_EDIT:-0}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/api/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  # SocietyLedger (DEMO, fictional counter software) for Society A, sql mode: the clerk's app that
+  # owns legacy-a.sqlite. bridge-a reads the same file through its own read-only connection.
+  ledger-a:
+    image: sahakari-voice:dev
+    command: ["node", "apps/ledger/server.js"]
+    ports:
+      - "127.0.0.1:7171:7171"
+    environment:
+      LEDGER_MODE: "sql"
+      LEDGER_SOCIETY: "A"
+      LEDGER_DB_PATH: "/data/legacy-a.sqlite"
+      LEDGER_HOST: "0.0.0.0"
+      LEDGER_PORT: "7171"
+      SEED_IF_MISSING: "1"
+    volumes:
+      - society-a-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:7171/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  # SocietyLedger (DEMO) for Society B, csv mode: keeps its own data file and writes the
+  # members.csv + loans.csv export (atomically) that bridge-b copies and reads.
+  ledger-b:
+    image: sahakari-voice:dev
+    command: ["node", "apps/ledger/server.js"]
+    ports:
+      - "127.0.0.1:7172:7171"
+    environment:
+      LEDGER_MODE: "csv"
+      LEDGER_SOCIETY: "B"
+      LEDGER_DB_PATH: "/data/ledger/ledger-b.sqlite"
+      LEDGER_EXPORT_DIR: "/data/export"
+      LEDGER_EXPORT_ON_ENTRY: ${LEDGER_EXPORT_ON_ENTRY:-true}
+      LEDGER_HOST: "0.0.0.0"
+      LEDGER_PORT: "7171"
+      SEED_IF_MISSING: "1"
+    volumes:
+      - society-b-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:7171/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  # Society A — tier STANDARD (separate Bridge Box). Reads legacy-a.sqlite read-only.
+  bridge-a:
+    image: sahakari-voice:dev
+    command: ["node", "bridge/index.js"]
+    depends_on:
+      cloud:
+        condition: service_started
+      # the ledger creates the legacy DB on first start; the bridge then only reads it
+      ledger-a:
+        condition: service_healthy
+    environment:
+      SOCIETY_ID: "A"
+      BRIDGE_TIER: "STANDARD"
+      BRIDGE_ADAPTER: "sqlview"
+      LEGACY_DB_PATH: "/data/legacy-a.sqlite"
+      CLOUD_WS_URL: "ws://cloud:8080/bridge"
+      PAIRING_TOKEN: ${SOCIETY_A_PAIRING_TOKEN:-dev-pair-society-a}
+      SEED_IF_MISSING: "1"
+      # Demo only: admin "edit member repayment" writes to the legacy DB through this bridge
+      # (hidden in the admin when SocietyLedger is linked, unless ADMIN_CLERK_EDIT=1).
+      DEMO_CLERK: ${DEMO_CLERK:-1}
+    volumes:
+      - society-a-data:/data
+    restart: unless-stopped
+
+  # Society B — tier LITE (Bridge runs as a service on the society's office PC, no hardware).
+  # SAME bridge code and image as bridge-a. It reads a COPY of the nightly CSV export,
+  # re-copied on a timer; the originals in /data/export are never parsed directly.
+  bridge-b:
+    image: sahakari-voice:dev
+    command: ["node", "bridge/index.js"]
+    depends_on:
+      cloud:
+        condition: service_started
+      # the ledger writes the first export; the bridge then only copies and reads it
+      ledger-b:
+        condition: service_healthy
+    environment:
+      SOCIETY_ID: "B"
+      BRIDGE_TIER: "LITE"
+      BRIDGE_ADAPTER: "csv"
+      EXPORT_DIR: "/data/export"
+      EXPORT_COPY_DIR: "/data/bridge-copy"
+      EXPORT_COPY_INTERVAL_MS: ${SOCIETY_B_EXPORT_COPY_INTERVAL_MS:-15000}
+      CLOUD_WS_URL: "ws://cloud:8080/bridge"
+      PAIRING_TOKEN: ${SOCIETY_B_PAIRING_TOKEN:-dev-pair-society-b}
+      SEED_IF_MISSING: "1"
+      # Demo only: admin "edit member repayment" appends to the ORIGINAL export CSV.
+      DEMO_CLERK: ${DEMO_CLERK:-1}
+    volumes:
+      - society-b-data:/data
+    restart: unless-stopped
+
+  # Society C: Uttar Pradesh, Hindi, LITE. Same image and bridge code as B; a different
+  # vendor's CSV export (Hindi column names, DD.MM.YYYY dates) read through CSV_PROFILE=gomti.
+  bridge-c:
+    image: sahakari-voice:dev
+    command: ["node", "bridge/index.js"]
+    depends_on:
+      cloud:
+        condition: service_started
+    environment:
+      SOCIETY_ID: "C"
+      BRIDGE_TIER: "LITE"
+      BRIDGE_ADAPTER: "csv"
+      CSV_PROFILE: "gomti"
+      EXPORT_DIR: "/data/export"
+      EXPORT_COPY_DIR: "/data/bridge-copy"
+      EXPORT_COPY_INTERVAL_MS: ${SOCIETY_C_EXPORT_COPY_INTERVAL_MS:-15000}
+      CLOUD_WS_URL: "ws://cloud:8080/bridge"
+      PAIRING_TOKEN: ${SOCIETY_C_PAIRING_TOKEN:-dev-pair-society-c}
+      SEED_IF_MISSING: "1"
+      # Demo only: admin "edit member repayment" appends to the ORIGINAL export CSV.
+      DEMO_CLERK: ${DEMO_CLERK:-1}
+    volumes:
+      - society-c-data:/data
+    restart: unless-stopped
+
+  # Society D: Bengaluru, English only, LITE. Same image, bridge code and export format as B.
+  bridge-d:
+    image: sahakari-voice:dev
+    command: ["node", "bridge/index.js"]
+    depends_on:
+      cloud:
+        condition: service_started
+    environment:
+      SOCIETY_ID: "D"
+      BRIDGE_TIER: "LITE"
+      BRIDGE_ADAPTER: "csv"
+      EXPORT_DIR: "/data/export"
+      EXPORT_COPY_DIR: "/data/bridge-copy"
+      EXPORT_COPY_INTERVAL_MS: ${SOCIETY_D_EXPORT_COPY_INTERVAL_MS:-15000}
+      CLOUD_WS_URL: "ws://cloud:8080/bridge"
+      PAIRING_TOKEN: ${SOCIETY_D_PAIRING_TOKEN:-dev-pair-society-d}
+      SEED_IF_MISSING: "1"
+      # Demo only: admin "edit member repayment" appends to the ORIGINAL export CSV.
+      DEMO_CLERK: ${DEMO_CLERK:-1}
+    volumes:
+      - society-d-data:/data
+    restart: unless-stopped
+
+volumes:
+  society-a-data:
+  society-b-data:
+  society-c-data:
+  society-d-data:

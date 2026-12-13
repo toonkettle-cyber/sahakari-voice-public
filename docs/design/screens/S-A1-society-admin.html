@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Society admin — client view</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+a{color:#0b6b3a}a:hover{color:#084f2b}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;border:1px solid #E7E1D3;border-radius:12px;background:#fff}
+.t th{font-size:12px;font-weight:600;color:#4F5A52;text-align:left;padding:9px 12px;background:#F6F2E8;border-bottom:1px solid #E7E1D3}
+.t td{font-size:14px;padding:9px 12px;border-bottom:1px solid #EFEADF}
+.t tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="min-height:860px;background:#F4F1EA;color:#1A1F1B;font-family:Inter,system-ui,sans-serif">
+  <header style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:12px 24px;background:#fff;border-bottom:1px solid #E7E1D3">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="width:34px;height:34px;border-radius:9px;background:#0b6b3a;display:flex;align-items:center;justify-content:center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+      </div>
+      <div style="font-weight:700;font-size:17px">Sahakari <span style="font-weight:400;color:#4F5A52">· Society admin</span></div>
+    </div>
+    <div style="font-size:14px;color:#3B443D">Periyar Mahila Co-operative Society</div>
+    <nav aria-label="Admin sections" style="display:flex;gap:4px;margin-left:auto;flex-wrap:wrap">
+      <a href="#" style="padding:8px 12px;border-radius:8px;background:#E3F2E8;color:#0b5a31;font-weight:600;font-size:14px;text-decoration:none">Overview</a>
+      <a href="#" style="padding:8px 12px;border-radius:8px;color:#1A1F1B;font-size:14px;text-decoration:none">Notices</a>
+      <a href="#" style="padding:8px 12px;border-radius:8px;color:#1A1F1B;font-size:14px;text-decoration:none">Members &amp; phones</a>
+      <a href="#" style="padding:8px 12px;border-radius:8px;color:#1A1F1B;font-size:14px;text-decoration:none">Settings</a>
+    </nav>
+    <div style="font-size:14px;color:#3B443D">Secretary</div>
+  </header>
+
+  <main style="max-width:1280px;margin:0 auto;padding:22px 24px;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;flex-wrap:wrap;gap:16px">
+      <section style="flex:1 1 300px;background:#fff;border:1px solid #E7E1D3;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px">
+        <div style="font-size:13px;color:#4F5A52;font-weight:600">SERVICE HEALTH</div>
+        <div style="display:flex;align-items:center;gap:10px"><span style="width:12px;height:12px;border-radius:50%;background:#0b6b3a"></span><span style="font-size:22px;font-weight:700">Working normally</span></div>
+        <div style="font-size:14px;line-height:1.6;color:#3B443D">Office PC connected · records last read 2 minutes ago</div>
+        <div style="font-size:14px;line-height:1.6;color:#3B443D">If the office PC goes off, members hear the last saved figures (up to 24 hours old), clearly labelled.</div>
+      </section>
+      <section style="flex:1 1 300px;background:#fff;border:1px solid #E7E1D3;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px">
+        <div style="font-size:13px;color:#4F5A52;font-weight:600">TODAY</div>
+        <div style="display:flex;gap:24px;flex-wrap:wrap">
+          <div><div style="font-size:30px;font-weight:700">[N]</div><div style="font-size:13px;color:#4F5A52">members helped</div></div>
+          <div><div style="font-size:30px;font-weight:700">[N]</div><div style="font-size:13px;color:#4F5A52">office visits or calls avoided</div></div>
+        </div>
+        <div style="font-size:14px;color:#3B443D">By app [N] · by missed call [N] · notices heard [N]</div>
+      </section>
+      <section style="flex:1 1 300px;background:#fff;border:1px solid #E7E1D3;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px">
+        <div style="font-size:13px;color:#4F5A52;font-weight:600">MESSAGE MEMBERS</div>
+        <label for="n" style="font-size:13px;color:#4F5A52">Dictate with Wispr Flow, or type (max 300 characters)</label>
+        <textarea id="n" rows="3" style="border:1px solid #D9D2C1;border-radius:10px;padding:10px;font-size:15px;resize:none">The office will be closed on 25 December.</textarea>
+        <button style="align-self:flex-start;min-height:40px;padding:0 14px;border-radius:10px;border:0;background:#0b6b3a;color:#fff;font-weight:600;font-size:14px">Preview and send…</button>
+      </section>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+      <section style="flex:2 1 520px;min-width:0;display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-weight:700;font-size:16px">Recent member questions</div><div style="font-size:12px;color:#4F5A52">No names or amounts are kept</div></div>
+        <table class="t">
+          <thead><tr>
+            <th scope="col" style="width:16%">Time</th>
+            <th scope="col" style="width:20%">Channel</th>
+            <th scope="col" style="width:32%">Asked about</th>
+            <th scope="col" style="width:32%">Answered from</th>
+          </tr></thead>
+          <tbody>
+            <tr><td>11:42</td><td>App</td><td>Loan balance</td><td style="color:#0b5a31;font-weight:600">● Live records</td></tr>
+            <tr><td>11:41</td><td>Missed call</td><td>Next due date</td><td style="color:#0b5a31;font-weight:600">● Live records</td></tr>
+            <tr><td>11:36</td><td>App</td><td>Savings</td><td style="color:#0b5a31;font-weight:600">● Live records</td></tr>
+            <tr><td>11:20</td><td>App</td><td>Payment request</td><td style="color:#4F5A52">Explained: not possible by voice</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section style="flex:1 1 320px;min-width:0;background:#fff;border:1px solid #E7E1D3;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px">
+        <div style="font-weight:700;font-size:16px">Settings</div>
+        <fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px">
+          <legend style="font-size:13px;color:#4F5A52;font-weight:600;margin-bottom:6px">When the office PC is off</legend>
+          <label style="display:flex;gap:10px;align-items:flex-start;border:2px solid #0b6b3a;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45"><input type="radio" name="mode" checked style="margin-top:3px"><span><b>Keep answering</b> from the last saved figures, up to 24 h (recommended)</span></label>
+          <label style="display:flex;gap:10px;align-items:flex-start;border:1px solid #D9D2C1;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45"><input type="radio" name="mode" style="margin-top:3px"><span><b>Only answer live</b>: nothing saved outside the office (strictest)</span></label>
+        </fieldset>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:14px">
+          <div style="display:flex;justify-content:space-between"><span style="color:#4F5A52">Languages</span><span>Malayalam, English</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:#4F5A52">Due reminders</span><span>On · 10 days before</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:#4F5A52">Office hours</span><span>10 am – 5 pm</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

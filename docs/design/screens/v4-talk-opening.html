@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<title>v4 — say hello in your language</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700;800&amp;family=Anek+Devanagari:wght@500;700&amp;family=Anek+Kannada:wght@500;700&amp;family=Anek+Latin:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes wave{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion: reduce){.mv{animation:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#17184A;color:#FFFFFF;font-family:'Anek Latin','Anek Malayalam',system-ui,sans-serif;display:flex;flex-direction:column;padding:26px 24px 30px;overflow:hidden">
+  <header style="display:flex;align-items:center;gap:10px">
+    <span style="display:flex;gap:3px;align-items:center" aria-hidden="true"><span style="width:4px;height:12px;border-radius:2px;background:#FF8A3D"></span><span style="width:4px;height:20px;border-radius:2px;background:#FF8A3D"></span><span style="width:4px;height:14px;border-radius:2px;background:#FF8A3D"></span></span>
+    <span style="font-weight:700;font-size:20px;letter-spacing:.01em">Sahakari</span>
+    <span style="font-family:'Anek Malayalam',sans-serif;font-size:16px;opacity:.7">സഹകാരി</span>
+  </header>
+
+  <div style="position:relative;flex:1;margin-top:20px">
+    <button class="mv" lang="ml" style="position:absolute;left:0;top:30px;border:0;background:#FFFFFF;color:#17184A;border-radius:26px 26px 26px 6px;padding:14px 22px;font-family:'Anek Malayalam',sans-serif;font-size:32px;font-weight:700;animation:float 4s ease-in-out infinite;box-shadow:0 10px 24px rgba(0,0,0,.25)">നമസ്കാരം</button>
+    <button class="mv" lang="hi" style="position:absolute;right:0;top:138px;border:0;background:#FF8A3D;color:#1A1000;border-radius:26px 26px 6px 26px;padding:14px 22px;font-family:'Anek Devanagari',sans-serif;font-size:32px;font-weight:700;animation:float 4.6s ease-in-out .6s infinite;box-shadow:0 10px 24px rgba(0,0,0,.25)">नमस्ते</button>
+    <button class="mv" lang="kn" style="position:absolute;left:14px;top:250px;border:0;background:#2C2E78;color:#FFFFFF;border:1.5px solid #5658B8;border-radius:26px 26px 26px 6px;padding:14px 22px;font-family:'Anek Kannada',sans-serif;font-size:30px;font-weight:700;animation:float 5s ease-in-out 1.1s infinite">ನಮಸ್ಕಾರ</button>
+    <button class="mv" lang="en" style="position:absolute;right:18px;top:356px;border:0;background:#FFFFFF;color:#17184A;border-radius:26px 26px 6px 26px;padding:14px 26px;font-size:30px;font-weight:700;animation:float 4.3s ease-in-out .3s infinite;box-shadow:0 10px 24px rgba(0,0,0,.25)">Hello</button>
+  </div>
+
+  <footer style="display:flex;flex-direction:column;gap:14px">
+    <div class="mv" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;gap:5px;height:44px">
+      <span class="mv" style="width:5px;height:14px;border-radius:3px;background:#FF8A3D;opacity:.5;animation:wave 1.6s ease-in-out infinite"></span>
+      <span class="mv" style="width:5px;height:26px;border-radius:3px;background:#FF8A3D;opacity:.7;animation:wave 1.6s ease-in-out .1s infinite"></span>
+      <span class="mv" style="width:5px;height:38px;border-radius:3px;background:#FF8A3D;animation:wave 1.6s ease-in-out .2s infinite"></span>
+      <span class="mv" style="width:5px;height:44px;border-radius:3px;background:#FF8A3D;animation:wave 1.6s ease-in-out .3s infinite"></span>
+      <span class="mv" style="width:5px;height:30px;border-radius:3px;background:#FF8A3D;animation:wave 1.6s ease-in-out .4s infinite"></span>
+      <span class="mv" style="width:5px;height:20px;border-radius:3px;background:#FF8A3D;opacity:.7;animation:wave 1.6s ease-in-out .5s infinite"></span>
+      <span class="mv" style="width:5px;height:12px;border-radius:3px;background:#FF8A3D;opacity:.5;animation:wave 1.6s ease-in-out .6s infinite"></span>
+    </div>
+    <div style="text-align:center">
+      <div style="font-size:26px;font-weight:700;line-height:1.2">Say hello in your language</div>
+      <div style="font-size:15px;opacity:.75;margin-top:6px;line-height:1.5"><span style="font-family:'Anek Malayalam',sans-serif">നിങ്ങളുടെ ഭാഷയിൽ ഹലോ പറയൂ</span> · <span style="font-family:'Anek Devanagari',sans-serif">अपनी भाषा में नमस्ते कहिए</span></div>
+    </div>
+    <div style="text-align:center;font-size:13px;opacity:.6">I'm listening. Or tap your greeting.</div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+{
+ "note": "Reference outputs from Sentinel backend/shadow_guard.py (Guard(['Rahul Menon'])), generated 12 Dec 2026. Nonces replaced with N. Columns: input, strict rule or ok, strict output, lenient output.",
+ "rows": [
+  [
+   "card 4111 1111 1111 1111",
+   "card",
+   null,
+   "[line withheld by Shadow Guard]"
+  ],
+  [
+   "4111​111111111111",
+   "card",
+   null,
+   "[line withheld by Shadow Guard]"
+  ],
+  [
+   "my password is hunter22",
+   "password",
+   null,
+   "[line withheld by Shadow Guard]"
+  ],
+  [
+   "DB_PASSWORD=hunter22",
+   "password",
+   null,
+   "[line withheld by Shadow Guard]"
+  ],
+  [
+   "sk-abcdefghijklmnop1234",
+   "api_key",
+   null,
+   "[line withheld by Shadow Guard]"
+  ],
+  [
+   "PAN ABCDE1234F",
+   "pan",
+   null,
+   "[line withheld by Shadow Guard]"
+  ],
+  [
+   "account number 12345678",
+   "bank_account",
+   null,
+   "[line withheld by Shadow Guard]"
+  ],
+  [
+   "postgres://me:pw@db/x",
+   "url_login",
+   null,
+   "[line withheld by Shadow Guard]"
+  ],
+  [
+   "four one one one one one one one",
+   "spoken_number",
+   null,
+   "[line withheld by Shadow Guard]"
+  ],
+  [
+   "tell a.b@x.co.in now",
+   "ok",
+   "tell [EMAIL_1_N] now",
+   "tell [EMAIL_1_N] now"
+  ],
+  [
+   "tell 9876543210 now",
+   "ok",
+   "tell [NUMBER_1_N] now",
+   "tell [NUMBER_1_N] now"
+  ],
+  [
+   "tell Rahul Menon now",
+   "ok",
+   "tell [PRIVATE_1_N] now",
+   "tell [PRIVATE_1_N] now"
+  ],
+  [
+   "tell sha@okaxis now",
+   "ok",
+   "tell [UPI_1_N] now",
+   "tell [UPI_1_N] now"
+  ],
+  [
+   "plan 2026-12-08 at 10",
+   "ok",
+   "plan 2026-12-08 at 10",
+   "plan 2026-12-08 at 10"
+  ],
+  [
+   "loan ethra",
+   "ok",
+   "loan ethra",
+   "loan ethra"
+  ],
+  [
+   "ലോണിൽ ഇനി എത്ര അടക്കണം",
+   "ok",
+   "ലോണിൽ ഇനി എത്ര അടക്കണം",
+   "ലോണിൽ ഇനി എത്ര അടക്കണം"
+  ],
+  [
+   "SBIN0001234 branch 5",
+   "bank_code",
+   null,
+   "[line withheld by Shadow Guard]"
+  ],
+  [
+   "passport no A1234567",
+   "passport",
+   null,
+   "[line withheld by Shadow Guard]"
+  ],
+  [
+   "AB 12 34 56 C",
+   "ni_number",
+   null,
+   "[line withheld by Shadow Guard]"
+  ],
+  [
+   "ghp_abcdefghijklmnopqrstuvwxyz",
+   "api_key",
+   null,
+   "[line withheld by Shadow Guard]"
+  ],
+  [
+   "eyJhbGciOiJI.eyJzdWIiOiIx.abcdefgh",
+   "login_token",
+   null,
+   "[line withheld by Shadow Guard]"
+  ],
+  [
+   "bearer abcdefghijklmnopqrstu",
+   "login_token",
+   null,
+   "[line withheld by Shadow Guard]"
+  ],
+  [
+   "otp: 123456",
+   "password",
+   null,
+   "[line withheld by Shadow Guard]"
+  ],
+  [
+   "pin is 4826",
+   "password",
+   null,
+   "[line withheld by Shadow Guard]"
+  ],
+  [
+   "my pin code is 682001",
+   "password",
+   null,
+   "[line withheld by Shadow Guard]"
+  ],
+  [
+   "+91 98765 43210",
+   "ok",
+   "[NUMBER_1_N]",
+   "[NUMBER_1_N]"
+  ],
+  [
+   "2026-12-08",
+   "ok",
+   "2026-12-08",
+   "2026-12-08"
+  ],
+  [
+   "double five six seven eight nine",
+   "spoken_number",
+   null,
+   "[line withheld by Shadow Guard]"
+  ],
+  [
+   "one two three",
+   "ok",
+   "one two three",
+   "one two three"
+  ],
+  [
+   "൪൧൧൧ ൧൧൧൧ ൧൧൧൧ ൧൧൧൧",
+   "card",
+   null,
+   "[line withheld by Shadow Guard]"
+  ],
+  [
+   "१२३४५६७८९०",
+   "ok",
+   "[NUMBER_1_N]",
+   "[NUMBER_1_N]"
+  ],
+  [
+   "rahul menon said hi",
+   "ok",
+   "[PRIVATE_1_N] said hi",
+   "[PRIVATE_1_N] said hi"
+  ],
+  [
+   "Rahul  Menon",
+   "ok",
+   "[PRIVATE_1_N]",
+   "[PRIVATE_1_N]"
+  ],
+  [
+   "x ന്‍ y a‍b",
+   "ok",
+   "x ന്‍ y ab",
+   "x ന്‍ y ab"
+  ],
+  [
+   "5000 rupees extra",
+   "ok",
+   "5000 rupees extra",
+   "5000 rupees extra"
+  ],
+  [
+   "call (987) 654-3210 today",
+   "ok",
+   "call ([NUMBER_1_N] today",
+   "call ([NUMBER_1_N] today"
+  ],
+  [
+   "2345 6789 0123",
+   "ok",
+   "[NUMBER_1_N]",
+   "[NUMBER_1_N]"
+  ],
+  [
+   "AKIAABCDEFGHIJKLMNOP",
+   "api_key",
+   null,
+   "[line withheld by Shadow Guard]"
+  ],
+  [
+   "line one\nmy password is hunter22\nline three",
+   "password",
+   null,
+   "line one\n[line withheld by Shadow Guard]\nline three"
+  ],
+  [
+   "-----BEGIN RSA PRIVATE KEY-----\nMIIabc",
+   "private_key",
+   null,
+   "[withheld by Shadow Guard: private_key]"
+  ]
+ ]
+}

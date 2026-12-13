@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<title>v5 — PIN</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+@keyframes blink{50%{opacity:0}}
+@keyframes wv{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion: reduce){.mv{animation:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FFFFFF;color:#18201C;font-family:'Noto Sans Malayalam','Roboto',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;position:relative">
+<header style="height:64px;flex:none;display:flex;align-items:center;gap:4px;padding:0 4px"><button aria-label="തിരികെ" style="width:48px;height:48px;border:0;border-radius:50%;background:transparent;color:#18201C;display:flex;align-items:center;justify-content:center;padding:0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></header>
+<main style="flex:1;display:flex;flex-direction:column;align-items:center;padding:4px 24px 20px">
+  <div style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="width:48px;height:48px;border-radius:50%;background:#CFE9DB;color:#0B3A28;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans Malayalam','Roboto',system-ui,sans-serif;font-weight:600;font-size:20px;flex:none">ല</span><span style="font-size:24px;font-weight:600">ലക്ഷ്മി</span></div>
+  <button style="min-height:44px;border:0;background:transparent;color:#1F6B4F;font-family:'Noto Sans Malayalam','Roboto',system-ui,sans-serif;font-size:17px;font-weight:500;display:flex;align-items:center;gap:6px;padding:0 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg>ഞാൻ ലക്ഷ്മി അല്ല</button>
+  <p style="margin:12px 0 0;font-size:20px;font-weight:500">PIN അമർത്തുക</p>
+  <div aria-label="4 അക്കത്തിൽ 2 എണ്ണം" style="display:flex;gap:22px;margin-top:10px">
+    <span style="width:20px;height:20px;border-radius:50%;background:#18201C"></span><span style="width:20px;height:20px;border-radius:50%;background:#18201C"></span><span style="width:20px;height:20px;border-radius:50%;border:2px solid #4A5550;box-sizing:border-box"></span><span style="width:20px;height:20px;border-radius:50%;border:2px solid #4A5550;box-sizing:border-box"></span>
+  </div>
+  <p style="margin:14px 0 0;font-size:17px;color:#4A5550;display:flex;align-items:center;gap:6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>PIN ഉറക്കെ പറയരുത്</p>
+  <div style="flex:1"></div>
+  <div style="width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:12px 20px">
+    <button style="height:68px;border:0;border-radius:34px;background:#F1F4F2;font-family:'Roboto','Noto Sans Malayalam',system-ui,sans-serif;font-size:32px;color:#18201C">1</button><button style="height:68px;border:0;border-radius:34px;background:#F1F4F2;font-family:'Roboto','Noto Sans Malayalam',system-ui,sans-serif;font-size:32px;color:#18201C">2</button><button style="height:68px;border:0;border-radius:34px;background:#F1F4F2;font-family:'Roboto','Noto Sans Malayalam',system-ui,sans-serif;font-size:32px;color:#18201C">3</button><button style="height:68px;border:0;border-radius:34px;background:#F1F4F2;font-family:'Roboto','Noto Sans Malayalam',system-ui,sans-serif;font-size:32px;color:#18201C">4</button><button style="height:68px;border:0;border-radius:34px;background:#F1F4F2;font-family:'Roboto','Noto Sans Malayalam',system-ui,sans-serif;font-size:32px;color:#18201C">5</button><button style="height:68px;border:0;border-radius:34px;background:#F1F4F2;font-family:'Roboto','Noto Sans Malayalam',system-ui,sans-serif;font-size:32px;color:#18201C">6</button><button style="height:68px;border:0;border-radius:34px;background:#F1F4F2;font-family:'Roboto','Noto Sans Malayalam',system-ui,sans-serif;font-size:32px;color:#18201C">7</button><button style="height:68px;border:0;border-radius:34px;background:#F1F4F2;font-family:'Roboto','Noto Sans Malayalam',system-ui,sans-serif;font-size:32px;color:#18201C">8</button><button style="height:68px;border:0;border-radius:34px;background:#F1F4F2;font-family:'Roboto','Noto Sans Malayalam',system-ui,sans-serif;font-size:32px;color:#18201C">9</button>
+    <button style="height:68px;border:0;background:transparent;font-family:'Noto Sans Malayalam','Roboto',system-ui,sans-serif;font-size:17px;font-weight:500;color:#1F6B4F">മറന്നോ?</button>
+    <button style="height:68px;border:0;border-radius:34px;background:#F1F4F2;font-family:'Roboto','Noto Sans Malayalam',system-ui,sans-serif;font-size:32px;color:#18201C">0</button>
+    <button aria-label="മായ്ക്കുക" style="height:68px;border:0;background:transparent;color:#18201C;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 6H9l-6 6 6 6h12z"/><path d="M13 10l4 4M17 10l-4 4"/></svg></button>
+  </div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

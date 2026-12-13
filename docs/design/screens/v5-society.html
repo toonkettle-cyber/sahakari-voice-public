@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<title>v5 — choose society</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+@keyframes blink{50%{opacity:0}}
+@keyframes wv{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion: reduce){.mv{animation:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FFFFFF;color:#18201C;font-family:'Noto Sans Malayalam','Roboto',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;position:relative">
+<header style="height:64px;flex:none;display:flex;align-items:center;gap:12px;padding:0 16px"><span aria-hidden="true" style="width:32px;height:32px;border-radius:10px;background:#1F6B4F;display:flex;align-items:center;justify-content:center;gap:3px"><span style="width:3px;height:9px;border-radius:2px;background:#fff"></span><span style="width:3px;height:16px;border-radius:2px;background:#fff"></span><span style="width:3px;height:11px;border-radius:2px;background:#fff"></span></span><span style="font-family:'Roboto','Noto Sans Malayalam',system-ui,sans-serif;font-size:20px;font-weight:500">Sahakari Voice</span></header>
+<main style="flex:1;display:flex;flex-direction:column;padding:8px 0 0">
+  <div style="padding:0 24px">
+    <h1 style="margin:0;font-size:28px;font-weight:600;line-height:1.3">നിങ്ങളുടെ സംഘം ഏതാണ്?</h1>
+    <p style="margin:8px 0 0;font-size:19px;color:#4A5550">പേര് പറയൂ, അല്ലെങ്കിൽ താഴെ നിന്ന് തൊടൂ.</p>
+  </div>
+  <section style="margin:20px 16px 0;border:2px solid #1F6B4F;border-radius:20px;padding:16px;background:#CFE9DB;color:#0B3A28;display:flex;flex-direction:column;gap:12px">
+    <span style="font-size:16px;display:flex;align-items:center;gap:6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B3A28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>കേട്ടത്: “നിള വനിത”</span>
+    <span style="font-size:22px;font-weight:600;line-height:1.35">നിള വനിത സഹകരണ സംഘം — ശരിയാണോ?</span>
+    <div style="display:flex;gap:10px"><button style="flex:1;min-height:52px;padding:0 20px;border:0;border-radius:14px;background:#1F6B4F;color:#fff;font-family:'Noto Sans Malayalam','Roboto',system-ui,sans-serif;font-size:19px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>ശരി</button><button style="flex:1;min-height:52px;border:0;border-radius:14px;background:#fff;color:#18201C;font-family:'Noto Sans Malayalam','Roboto',system-ui,sans-serif;font-size:19px;font-weight:600">അല്ല</button></div>
+  </section>
+  <h2 style="margin:22px 24px 6px;font-size:17px;font-weight:600;color:#4A5550">അല്ലെങ്കിൽ പട്ടികയിൽ നിന്ന്</h2>
+  <label style="margin:0 16px 4px;min-height:52px;border:1px solid #D5DDD9;border-radius:14px;display:flex;align-items:center;gap:10px;padding:0 14px;color:#4A5550"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="സംഘത്തിന്റെ പേര്" style="flex:1;border:0;outline:0;font-family:'Noto Sans Malayalam','Roboto',system-ui,sans-serif;font-size:18px;background:transparent;color:#18201C"></label>
+  <button style="min-height:72px;border:0;background:transparent;display:flex;align-items:center;gap:16px;padding:0 24px;text-align:left;font-family:'Noto Sans Malayalam','Roboto',system-ui,sans-serif;color:#18201C"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:19px;font-weight:500">പെരിയാർ മഹിള സഹകരണ സംഘം</span><span style="font-size:16px;color:#4A5550">എറണാകുളം</span></span></button>
+  <div style="height:1px;background:#D5DDD9;margin:0 24px"></div>
+  <button style="min-height:72px;border:0;background:transparent;display:flex;align-items:center;gap:16px;padding:0 24px;text-align:left;font-family:'Noto Sans Malayalam','Roboto',system-ui,sans-serif;color:#18201C"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:19px;font-weight:500">കടലുണ്ടി വനിത സഹകരണ സംഘം</span><span style="font-size:16px;color:#4A5550">കോഴിക്കോട്</span></span></button>
+</main>
+<footer style="flex:none;border-top:1px solid #D5DDD9;background:#fff;padding:14px 12px 22px;display:flex;flex-direction:column;align-items:center;gap:8px">
+  <div style="width:100%;display:flex;align-items:center;justify-content:space-between">
+    <button aria-label="ടൈപ്പ്" style="width:64px;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:transparent;color:#18201C;font-family:'Noto Sans Malayalam','Roboto',system-ui,sans-serif;font-size:14px;padding:0"><span style="width:56px;height:48px;border-radius:16px;background:#F1F4F2;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></span>ടൈപ്പ്</button>
+    <button aria-label="സംസാരിക്കൂ" style="width:96px;height:96px;border:0;border-radius:28px;background:#1F6B4F;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.18)"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <button aria-label="ചെവിയിൽ" style="width:64px;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:transparent;color:#18201C;font-family:'Noto Sans Malayalam','Roboto',system-ui,sans-serif;font-size:14px;padding:0"><span style="width:56px;height:48px;border-radius:16px;background:#F1F4F2;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10a5 5 0 0 1 10 0c0 3-2.5 4-3.5 6s-1 4-3.5 4a3 3 0 0 1-3-3"/><path d="M11 10a2 2 0 0 1 4 0c0 1.2-1 1.6-1.5 2.5"/></svg></span>ചെവിയിൽ</button>
+  </div>
+  <span style="font-family:'Noto Sans Malayalam','Roboto',system-ui,sans-serif;font-size:18px;font-weight:600;color:#18201C">സംസാരിക്കൂ</span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

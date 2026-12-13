@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<title>v2 — opening scene and language</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@500;600;700;800&amp;family=Baloo+2:wght@600;700&amp;family=Baloo+Tamma+2:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+a{color:#0E5C36}a:hover{color:#09442a}
+@keyframes form{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes ripple{0%{transform:scale(1);opacity:.45}100%{transform:scale(1.7);opacity:0}}
+@keyframes rise{0%{transform:translateY(14px);opacity:0}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){.mv{animation:none!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FBF6EC;color:#1C1A15;font-family:'Baloo Chettan 2',Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:56px 26px 28px;gap:18px">
+  <div style="position:relative;width:150px;height:150px;display:flex;align-items:center;justify-content:center">
+    <span class="mv" style="position:absolute;inset:18px;border-radius:50%;border:2px solid #E8A33D;animation:ripple 2.6s ease-out 1s infinite"></span>
+    <span class="mv" style="position:absolute;inset:18px;border-radius:50%;border:2px solid #E8A33D;animation:ripple 2.6s ease-out 2.3s infinite"></span>
+    <div class="mv" style="width:114px;height:114px;border-radius:50%;background:#0E5C36;box-shadow:inset 0 -10px 22px rgba(0,0,0,.2), 0 14px 30px rgba(14,92,54,.25);display:flex;align-items:center;justify-content:center;gap:5px;animation:form .9s ease-out both">
+      <span style="width:6px;height:22px;border-radius:3px;background:#F4C66B"></span>
+      <span style="width:6px;height:36px;border-radius:3px;background:#F4C66B"></span>
+      <span style="width:6px;height:28px;border-radius:3px;background:#F4C66B"></span>
+    </div>
+  </div>
+
+  <div class="mv" style="text-align:center;animation:rise .6s ease-out .5s both">
+    <h1 style="margin:0;font-size:40px;font-weight:800;line-height:1.1">സഹകാരി</h1>
+    <div style="font-family:Inter,sans-serif;font-weight:600;font-size:14px;letter-spacing:.12em;color:#6B6455;margin-top:2px">SAHAKARI</div>
+    <div style="font-size:19px;color:#3D3A31;margin-top:8px;line-height:1.4">നിങ്ങളുടെ സംഘം, നിങ്ങളുടെ ഭാഷയിൽ</div>
+    <div style="font-family:Inter,sans-serif;font-size:13px;color:#6B6455">Your society, in your language</div>
+  </div>
+
+  <section class="mv" style="width:100%;display:flex;flex-direction:column;gap:10px;animation:rise .6s ease-out .9s both">
+    <div style="font-family:Inter,sans-serif;font-size:13px;color:#6B6455;text-align:center">Talk to me in…</div>
+    <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px">
+      <button lang="ml" style="min-height:72px;border-radius:20px;border:2px solid #0E5C36;background:#fff;font-size:24px;font-weight:700;color:#1C1A15;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2">മലയാളം<span style="font-family:Inter,sans-serif;font-size:11px;font-weight:500;color:#6B6455">Malayalam</span></button>
+      <button lang="hi" style="min-height:72px;border-radius:20px;border:1.5px solid #E5DCC8;background:#fff;font-family:'Baloo 2',sans-serif;font-size:24px;font-weight:700;color:#1C1A15;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2">हिन्दी<span style="font-family:Inter,sans-serif;font-size:11px;font-weight:500;color:#6B6455">Hindi</span></button>
+      <button lang="kn" style="min-height:72px;border-radius:20px;border:1.5px solid #E5DCC8;background:#fff;font-family:'Baloo Tamma 2',sans-serif;font-size:24px;font-weight:700;color:#1C1A15;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2">ಕನ್ನಡ<span style="font-family:Inter,sans-serif;font-size:11px;font-weight:500;color:#6B6455">Kannada</span></button>
+      <button lang="en" style="min-height:72px;border-radius:20px;border:1.5px solid #E5DCC8;background:#fff;font-family:Inter,sans-serif;font-size:22px;font-weight:600;color:#1C1A15;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2">English<span style="font-size:11px;font-weight:500;color:#6B6455">India</span></button>
+    </div>
+    <button style="margin-top:4px;min-height:56px;border-radius:28px;border:0;background:#0E5C36;color:#fff;font-size:18px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4C66B" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+      Or just speak, I'll understand
+    </button>
+    <div style="font-family:Inter,sans-serif;font-size:12px;color:#8A8372;text-align:center">You can change the language any time from the ⋯ menu.</div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

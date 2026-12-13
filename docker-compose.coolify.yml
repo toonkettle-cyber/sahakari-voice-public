@@ -1,0 +1,85 @@
+# Coolify (v4, "Docker Compose" build pack) on the Hostinger VPS. See deploy/coolify/RUNBOOK.md.
+# docker-compose.yml stays the file for local runs; Railway keeps using Dockerfile.cloud directly.
+#
+# One container: scripts/start-all.js runs the cloud and, if DEMO_SOCIETIES allows, the simulated
+# bridges for the fictional demo societies A/B/C, so the demo works even when the VM is off. Real
+# society bridges (the Windows installer on an office PC) always connect IN over wss:// - nothing
+# on the VPS ever connects out to a society.
+#
+# Domain: set in Coolify's UI, Domains for "cloud" = https://<your-domain>:8080 (":8080" = container
+# port). Coolify's Traefik terminates HTTPS (Let's Encrypt) and passes WebSocket upgrades through.
+# No host `ports:` here on purpose: a published port would bypass the proxy and its HTTPS.
+#
+# ${VAR:?} = required: Coolify blocks the deploy until it is set. Every value is runtime-only
+# (none is needed while the image builds).
+services:
+  cloud:
+    build:
+      context: .
+      dockerfile: Dockerfile.cloud
+    expose:
+      - "8080"
+    environment:
+      PORT: "8080"
+      NODE_ENV: production
+      # Public https address, no trailing slash. Pairing codes hand bridges wss://<this>/bridge.
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:?set PUBLIC_BASE_URL, e.g. https://sahakari.example}
+      # Exactly one proxy hop (Traefik) in front: real client addresses for the rate limits.
+      TRUST_PROXY: "1"
+      # Pairing token hashes (never tokens) survive redeploys here; backed up nightly.
+      CLOUD_DATA_DIR: /data/cloud
+      # AES-256-GCM key for the RESILIENT cloud cache: a long random string.
+      CACHE_KEY: ${CACHE_KEY:?set CACHE_KEY to a long random string}
+      # Admin login: scrypt hash from `node scripts/hash-password.mjs` (never the plain password).
+      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:?set ADMIN_PASSWORD_HASH (node scripts/hash-password.mjs)}
+      # 0 = production-like: admin behind the password, pairing codes ON (needed to pair the VM).
+      # 1 = open judge's demo (guide, open admin with auto-revert, pairing codes OFF). Railway runs that.
+      DEMO_PUBLIC: ${DEMO_PUBLIC:-0}
+      # finale = the judge-proof finale instance (G1): no banner or guide, 60/120 questions per hour,
+      # PIN lock 2 min, idle logout 3 min. Empty = production values.
+      DEMO_MODE: ${DEMO_MODE:-}
+      # Operator console (/operator, G3): scrypt hash. Without it /operator stays locked here.
+      OPERATOR_PASSWORD_HASH: ${OPERATOR_PASSWORD_HASH:-}
+      # Simulated bridges in this container: true (A, B, C) | false | a list like A,C
+      # (finale: A,C once the VM is paired as Society B's real office PC).
+      DEMO_SOCIETIES: ${DEMO_SOCIETIES:-true}
+      SOCIETY_A_PAIRING_TOKEN: ${SOCIETY_A_PAIRING_TOKEN:?set a long random token}
+      SOCIETY_B_PAIRING_TOKEN: ${SOCIETY_B_PAIRING_TOKEN:?set a long random token}
+      SOCIETY_C_PAIRING_TOKEN: ${SOCIETY_C_PAIRING_TOKEN:?set a long random token}
+      SOCIETY_A_MODE: ${SOCIETY_A_MODE:-STRICT}
+      SOCIETY_B_MODE: ${SOCIETY_B_MODE:-RESILIENT}
+      SOCIETY_C_MODE: ${SOCIETY_C_MODE:-RESILIENT}
+      # Empty = 5 min (3 min with DEMO_MODE=finale)
+      SESSION_IDLE_MS: ${SESSION_IDLE_MS:-}
+      AUDIT_RETENTION_DAYS: ${AUDIT_RETENTION_DAYS:-90}
+      # Optional keys: without them the app says "key not set" and falls back (keywords, IVR simulator).
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-}
+      SUBQ_API_KEY: ${SUBQ_API_KEY:-}
+      SARVAM_LLM_MODEL: ${SARVAM_LLM_MODEL:-}
+      GUARD_TTS: ${GUARD_TTS:-deidentified}
+      IVR_PROVIDER_KEY: ${IVR_PROVIDER_KEY:-}
+      STT_PROVIDER: ${STT_PROVIDER:-browser}
+      STT_API_KEY: ${STT_API_KEY:-}
+      TTS_PROVIDER: ${TTS_PROVIDER:-browser}
+      TTS_API_KEY: ${TTS_API_KEY:-}
+      SARVAM_STT_MODEL: ${SARVAM_STT_MODEL:-}
+      SARVAM_TTS_MODEL: ${SARVAM_TTS_MODEL:-}
+      SARVAM_TTS_SPEAKER: ${SARVAM_TTS_SPEAKER:-}
+      DEMO_DECK_URL: ${DEMO_DECK_URL:-}
+      BRIDGE_MAX_OLD_SPACE_MB: ${BRIDGE_MAX_OLD_SPACE_MB:-96}
+    volumes:
+      - sahakari-cloud-data:/data/cloud
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 20s
+    # 2 vCPU / 8 GB box that also runs Coolify itself: the app needs ~600 MB with all three bridges.
+    mem_limit: 1g
+    cpus: 1.5
+    restart: unless-stopped
+
+volumes:
+  sahakari-cloud-data:

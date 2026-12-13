@@ -1,0 +1,45 @@
+Sahakari Voice — Proprietary Licence
+
+Copyright (c) 2026 toonkettle-cyber. All rights reserved.
+
+This repository and everything in it (source code, the Windows installers and their scripts, the
+SocietyLedger demo software, designs, screens, documents, text, seed data and other materials,
+together "the Software") are the confidential and proprietary work of the copyright holder.
+
+1. Evaluation permission
+   Judges, mentors and organisers of the Build for Bharat hackathon (and anyone else the copyright
+   holder has given written permission) may view, clone, build and run the Software, only to
+   evaluate it for that hackathon or for the purpose stated in that written permission.
+
+2. What is not permitted
+   Without prior written permission from the copyright holder, you may not:
+   a. copy, modify, adapt, translate or create derivative works of the Software, in whole or in part;
+   b. distribute, publish, sublicense, sell, rent, lend or otherwise make the Software available to
+      anyone else, including as a hosted or online service;
+   c. use the Software, or any idea, design, workflow or code taken from it, in any product,
+      service or project, commercial or non-commercial, other than the evaluation in section 1;
+   d. remove or change this notice or any copyright notice in the Software.
+
+3. Third-party components
+   Third-party components keep their own licences, listed in THIRD-PARTY-NOTICES.md. Nothing in
+   this licence limits your rights under those licences for those components.
+
+4. Earlier versions
+   This licence replaces the MIT licence that appeared in earlier, private versions of this
+   repository, from the commit that adds this file onward.
+
+5. No warranty
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+   NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+   NON-INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR
+   OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+   IN CONNECTION WITH THE SOFTWARE OR THE USE OF OR OTHER DEALINGS IN THE SOFTWARE.
+
+6. Ending the permission
+   The permission in section 1 ends automatically if you break any term of this licence. When it
+   ends, you must stop using the Software and delete every copy you hold.
+
+All names, phone numbers, PINs and figures in the demo data are fictional.
+
+For permission to use the Software in any other way, contact the copyright holder through the
+GitHub account toonkettle-cyber.
